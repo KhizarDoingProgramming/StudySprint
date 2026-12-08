@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Details -->
+    <string name="app_name">StudySprint</string>
+    <string name="app_tagline">Sprint to Academic Success</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="welcome_user">Welcome, %1$s!</string>
+    <string name="dashboard_subtitle">Ready for today\'s study sprint?</string>
+
+    <!-- Authentication Titles -->
+    <string name="title_login">Sign In</string>
+    <string name="title_register">Create Account</string>
+    <string name="title_forgot_password">Forgot Password?</string>
+    <string name="title_reset_password">Reset Password</string>
+    <string name="title_profile">User Profile</string>
+
+    <!-- Form Labels & Hints -->
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_new_password">New Password</string>
+    <string name="hint_confirm_new_password">Confirm New Password</string>
+
+    <!-- Buttons & Links -->
+    <string name="btn_login">Sign In</string>
+    <string name="btn_register">Create Account</string>
+    <string name="btn_send_reset">Verify &amp; Reset Password</string>
+    <string name="btn_update_password">Update Password</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="link_forgot_password">Forgot Password?</string>
+    <string name="link_register">Don\'t have an account? Sign Up</string>
+    <string name="link_login">Already have an account? Sign In</string>
+    <string name="link_back_to_login">Back to Login</string>
+
+    <!-- Error Messages -->
+    <string name="err_empty_field">This field cannot be empty</string>
+    <string name="err_invalid_email">Please enter a valid email address</string>
+    <string name="err_short_password">Password must be at least 6 characters</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_invalid_credentials">Invalid email or password</string>
+    <string name="err_email_not_found">No account found with this email</string>
+    <string name="err_user_exists">Account with this email already exists</string>
+
+    <!-- Success Messages -->
+    <string name="msg_register_success">Registration successful! Please sign in.</string>
+    <string name="msg_email_verified">Email verified! Please set your new password.</string>
+    <string name="msg_password_reset_success">Password updated successfully! Please sign in.</string>
+    <string name="msg_welcome">Welcome to StudySprint!</string>
+
+    <!-- Dashboard Modules -->
+    <string name="module_timer_title">Sprint Timer</string>
+    <string name="module_timer_desc">Focus sessions with Pomodoro</string>
+    <string name="module_tasks_title">Task Planner</string>
+    <string name="module_tasks_desc">Organize assignments &amp; tasks</string>
+    <string name="module_notes_title">Study Notes</string>
+    <string name="module_notes_desc">Quick summaries &amp; formulas</string>
+    <string name="module_analytics_title">Analytics</string>
+    <string name="module_analytics_desc">Track progress &amp; study streak</string>
+    <string name="module_library_title">Resource Hub</string>
+    <string name="module_library_desc">Courses, references &amp; books</string>
+    <string name="module_profile_title">Profile</string>
+    <string name="module_profile_desc">Account settings &amp; stats</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_member_status">Active Student</string>
+    <string name="profile_member_since">StudySprint Member</string>
+    <string name="dialog_logout_title">Confirm Logout</string>
+    <string name="dialog_logout_msg">Are you sure you want to log out of StudySprint?</string>
+    <string name="dialog_yes">Yes, Logout</string>
+    <string name="dialog_cancel">Cancel</string>
+</resources>
