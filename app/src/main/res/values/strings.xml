@@ -65,8 +65,19 @@
     <!-- Profile Screen -->
     <string name="profile_member_status">Active Student</string>
     <string name="profile_member_since">StudySprint Member</string>
+    <string name="btn_change_photo">Change Avatar</string>
+    <string name="btn_upload_photo">Upload From Device</string>
+    <string name="btn_change_password">Change Password</string>
+    <string name="title_choose_avatar">Choose Profile Picture</string>
+    <string name="title_change_password">Change Password</string>
+    <string name="hint_old_password">Current Password</string>
+    <string name="err_wrong_old_password">Current password is incorrect</string>
+    <string name="msg_password_changed">Password changed successfully.</string>
+    <string name="msg_avatar_updated">Profile picture updated.</string>
+    <string name="msg_avatar_error">Could not load selected image.</string>
     <string name="dialog_logout_title">Confirm Logout</string>
     <string name="dialog_logout_msg">Are you sure you want to log out of StudySprint?</string>
     <string name="dialog_yes">Yes, Logout</string>
     <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_save">Save</string>
 </resources>

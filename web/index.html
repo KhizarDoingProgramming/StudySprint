@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#16423C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StudySprint" />
+  <title>StudySprint</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. Splash Screen -->
+    <section id="screen-splash" class="screen screen-center active" aria-label="Splash Screen">
+      <img src="./icon.svg" alt="StudySprint" class="splash-logo" />
+      <h1 class="splash-title">StudySprint</h1>
+      <p class="splash-tagline">Sprint to Academic Success</p>
+      <div class="spinner" aria-label="Loading"></div>
+    </section>
+
+    <!-- 2. Login Screen -->
+    <section id="screen-login" class="screen screen-form" aria-label="Login Screen">
+      <div class="auth-header-centered">
+        <img src="./icon.svg" alt="StudySprint" class="auth-logo" />
+        <h1 class="screen-title">Welcome Back</h1>
+        <p class="screen-subtitle">Sign in to continue your StudySprint</p>
+      </div>
+
+      <form id="form-login" class="form-stack" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="login-email">Email Address</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zm0,4l-8,5 -8,-5V6l8,5 8,-5v2z"/>
+            </svg>
+            <input id="login-email" type="email" autocomplete="email" placeholder="Email Address" />
+          </div>
+          <p class="field-error" id="err-login-email"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="login-password">Password</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zm-6,9c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zm3.1,-9H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z"/>
+            </svg>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Password" />
+            <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="err-login-password"></p>
+        </div>
+
+        <div class="row-right">
+          <button type="button" id="link-forgot-password" class="text-link">Forgot Password?</button>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="link-register" class="text-link">Don't have an account? Sign Up</button>
+      </div>
+    </section>
+
+    <!-- 3. Register Screen -->
+    <section id="screen-register" class="screen screen-form" aria-label="Registration Screen">
+      <div class="auth-header-left">
+        <h1 class="screen-title">Create Account</h1>
+        <p class="screen-subtitle">Join StudySprint to organize your study life</p>
+      </div>
+
+      <form id="form-register" class="form-stack" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="reg-name">Full Name</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zm0,2c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z"/>
+            </svg>
+            <input id="reg-name" type="text" autocomplete="name" placeholder="Full Name" />
+          </div>
+          <p class="field-error" id="err-reg-name"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reg-email">Email Address</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zm0,4l-8,5 -8,-5V6l8,5 8,-5v2z"/>
+            </svg>
+            <input id="reg-email" type="email" autocomplete="email" placeholder="Email Address" />
+          </div>
+          <p class="field-error" id="err-reg-email"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reg-password">Password</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zm-6,9c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zm3.1,-9H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z"/>
+            </svg>
+            <input id="reg-password" type="password" autocomplete="new-password" placeholder="Password" />
+            <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="err-reg-password"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reg-confirm">Confirm Password</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zm-6,9c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zm3.1,-9H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z"/>
+            </svg>
+            <input id="reg-confirm" type="password" autocomplete="new-password" placeholder="Confirm Password" />
+            <button type="button" class="toggle-pw" data-target="reg-confirm" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="err-reg-confirm"></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="link-login-from-reg" class="text-link">Already have an account? Sign In</button>
+      </div>
+    </section>
+
+    <!-- 4. Forgot Password Screen -->
+    <section id="screen-forgot" class="screen screen-form" aria-label="Forgot Password Screen">
+      <div class="auth-header-left">
+        <h1 class="screen-title">Forgot Password?</h1>
+        <p class="screen-subtitle">Enter your registered email address to verify your account and reset your password.</p>
+      </div>
+
+      <form id="form-forgot" class="form-stack" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="forgot-email">Email Address</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zm0,4l-8,5 -8,-5V6l8,5 8,-5v2z"/>
+            </svg>
+            <input id="forgot-email" type="email" autocomplete="email" placeholder="Email Address" />
+          </div>
+          <p class="field-error" id="err-forgot-email"></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Verify &amp; Reset Password</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="link-login-from-forgot" class="text-link">Back to Login</button>
+      </div>
+    </section>
+
+    <!-- 5. Reset Password Screen -->
+    <section id="screen-reset" class="screen screen-form" aria-label="Reset Password Screen">
+      <div class="auth-header-left">
+        <h1 class="screen-title">Reset Password</h1>
+        <p class="screen-subtitle">Please enter and confirm your new password below.</p>
+      </div>
+
+      <form id="form-reset" class="form-stack" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="reset-password">New Password</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zm-6,9c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zm3.1,-9H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z"/>
+            </svg>
+            <input id="reset-password" type="password" autocomplete="new-password" placeholder="New Password" />
+            <button type="button" class="toggle-pw" data-target="reset-password" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="err-reset-password"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reset-confirm">Confirm New Password</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zm-6,9c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zm3.1,-9H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z"/>
+            </svg>
+            <input id="reset-confirm" type="password" autocomplete="new-password" placeholder="Confirm New Password" />
+            <button type="button" class="toggle-pw" data-target="reset-confirm" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="err-reset-confirm"></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Update Password</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="link-login-from-reset" class="text-link">Back to Login</button>
+      </div>
+    </section>
+
+    <!-- 6. Dashboard Screen -->
+    <section id="screen-dashboard" class="screen screen-dashboard" aria-label="Dashboard Screen">
+      <header class="dash-header">
+        <div class="dash-header-text">
+          <p class="dash-kicker">WORKSPACE</p>
+          <h1 id="tv-welcome-user" class="dash-welcome">Welcome, Student!</h1>
+          <p class="dash-subtitle">Ready for today's study sprint?</p>
+        </div>
+        <button type="button" id="btn-header-profile" class="avatar-btn" aria-label="User Profile">
+          <img id="img-header-avatar" alt="Profile avatar" class="avatar-img-sm" />
+        </button>
+      </header>
+
+      <main class="dash-content">
+        <h2 class="section-heading">Study Modules</h2>
+        <div class="modules-grid">
+          <button type="button" class="module-card" data-toast="Sprint Timer: 25-min Pomodoro session ready.">
+            <svg class="module-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="var(--timer-color)" d="M15,1H9v2h6V1zM11,14h2V8h-2v6zM19.03,7.39l1.42,-1.42c-0.43,-0.51 -0.9,-0.99 -1.41,-1.41l-1.42,1.42C16.07,4.74 14.12,4 12,4c-4.97,0 -9,4.03 -9,9s4.03,9 9,9 9,-4.03 9,-9c0,-2.12 -0.74,-4.07 -1.97,-5.61zM12,20c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z"/>
+            </svg>
+            <span class="module-title">Sprint Timer</span>
+            <span class="module-desc">Focus sessions with Pomodoro</span>
+          </button>
+
+          <button type="button" class="module-card" data-toast="Task Planner: 4 study assignments pending.">
+            <svg class="module-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="var(--tasks-color)" d="M19,3H5c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2zm-9,14l-5,-5 1.41,-1.41L10,14.17l7.59,-7.59L19,8l-9,9z"/>
+            </svg>
+            <span class="module-title">Task Planner</span>
+            <span class="module-desc">Organize assignments &amp; tasks</span>
+          </button>
+
+          <button type="button" class="module-card" data-toast="Study Notes: 3 revision guides saved.">
+            <svg class="module-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="var(--notes-color)" d="M3,18h12v-2H3v2zM3,6v2h18V6H3zm0,7h18v-2H3v2z"/>
+            </svg>
+            <span class="module-title">Study Notes</span>
+            <span class="module-desc">Quick summaries &amp; formulas</span>
+          </button>
+
+          <button type="button" class="module-card" data-toast="Analytics: 5-day study streak recorded.">
+            <svg class="module-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="var(--analytics-color)" d="M19,3H5c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2zM9,17H7v-7h2v7zm4,0h-2V7h2v10zm4,0h-2v-4h2v4z"/>
+            </svg>
+            <span class="module-title">Analytics</span>
+            <span class="module-desc">Track progress &amp; study streak</span>
+          </button>
+
+          <button type="button" class="module-card" data-toast="Resource Hub: 12 course materials available.">
+            <svg class="module-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="var(--library-color)" d="M4,6H2v14c0,1.1 0.9,2 2,2h14v-2H4V6zm16,-4H8c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2zm-1,9H9V9h10v2zm-4,4H9v-2h6v2zm4,-8H9V5h10v2z"/>
+            </svg>
+            <span class="module-title">Resource Hub</span>
+            <span class="module-desc">Courses, references &amp; books</span>
+          </button>
+
+          <button type="button" id="card-profile-settings" class="module-card">
+            <svg class="module-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="var(--profile-color)" d="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zm0,2c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z"/>
+            </svg>
+            <span class="module-title">Profile</span>
+            <span class="module-desc">Account settings &amp; stats</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- 7. Profile Screen -->
+    <section id="screen-profile" class="screen screen-profile" aria-label="Profile Screen">
+      <div class="profile-topbar">
+        <button type="button" id="btn-back-dashboard" class="back-btn" aria-label="Back to Dashboard">← Back</button>
+        <h1 class="screen-title">User Profile</h1>
+      </div>
+
+      <div class="profile-card">
+        <button type="button" id="btn-avatar-trigger" class="avatar-lg-wrap" aria-label="Change Profile Picture">
+          <img id="img-profile-avatar" alt="User avatar" class="avatar-img-lg" />
+        </button>
+        <button type="button" id="btn-change-avatar" class="text-link-sm">Change Avatar</button>
+        <h2 id="tv-profile-name" class="profile-name">Student Name</h2>
+        <p id="tv-profile-email" class="profile-email">student@studysprint.com</p>
+        <span class="profile-badge">Active Student</span>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="profile-actions">
+        <button type="button" id="btn-change-password" class="btn-outline">Change Password</button>
+        <button type="button" id="btn-logout" class="btn-danger">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="#FFFFFF" d="M17,7l-1.41,1.41L18.17,11H8v2h10.17l-2.58,2.58L17,17l5,-5zM4,5h8V3H4C2.9,3 2,3.9 2,5v14c0,1.1 0.9,2 2,2h8v-2H4V5z"/>
+          </svg>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Avatar Picker Modal -->
+    <div id="avatar-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title">
+        <h2 id="avatar-modal-title" class="modal-title">Choose Profile Picture</h2>
+        <p class="modal-message">Pick a cute avatar or upload your own photo.</p>
+        <div id="avatar-presets-grid" class="avatar-presets-grid"></div>
+        <input id="input-avatar-file" type="file" accept="image/*" hidden />
+        <button type="button" id="btn-upload-photo" class="btn-outline btn-sm-gap">Upload From Device</button>
+        <div class="modal-actions">
+          <button type="button" id="btn-avatar-cancel" class="modal-btn-cancel">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="password-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pw-modal-title">
+        <h2 id="pw-modal-title" class="modal-title">Change Password</h2>
+        <form id="form-change-password" class="modal-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="cp-old">Current Password</label>
+            <div class="input-box input-box-sm">
+              <input id="cp-old" type="password" autocomplete="current-password" placeholder="Enter current password" />
+            </div>
+            <p class="field-error" id="err-cp-old"></p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cp-new">New Password</label>
+            <div class="input-box input-box-sm">
+              <input id="cp-new" type="password" autocomplete="new-password" placeholder="At least 6 characters" />
+            </div>
+            <p class="field-error" id="err-cp-new"></p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cp-confirm">Confirm New Password</label>
+            <div class="input-box input-box-sm">
+              <input id="cp-confirm" type="password" autocomplete="new-password" placeholder="Re-enter new password" />
+            </div>
+            <p class="field-error" id="err-cp-confirm"></p>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="btn-cp-cancel" class="modal-btn-cancel">Cancel</button>
+            <button type="submit" class="modal-btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title" class="modal-title">Confirm Logout</h2>
+        <p class="modal-message">Are you sure you want to log out of StudySprint?</p>
+        <div class="modal-actions">
+          <button type="button" id="btn-logout-cancel" class="modal-btn-cancel">Cancel</button>
+          <button type="button" id="btn-logout-confirm" class="modal-btn-confirm">Yes, Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

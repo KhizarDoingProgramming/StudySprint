@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Primary Colors -->
-    <color name="primary">#4F46E5</color> <!-- Indigo 600 -->
-    <color name="primary_dark">#4338CA</color> <!-- Indigo 700 -->
-    <color name="primary_light">#EEF2FF</color> <!-- Indigo 50 -->
-    <color name="secondary">#06B6D4</color> <!-- Cyan 500 -->
-    <color name="accent">#10B981</color> <!-- Emerald 500 -->
+    <!-- Brand Primary Colors (Editorial Pine & Terracotta) -->
+    <color name="primary">#16423C</color> <!-- Deep Pine -->
+    <color name="primary_dark">#0E2D29</color> <!-- Dark Pine -->
+    <color name="primary_light">#E4ECEA</color> <!-- Soft Sage Tint -->
+    <color name="secondary">#C85A32</color> <!-- Burnt Terracotta -->
+    <color name="accent">#2D6A4F</color> <!-- Forest Moss -->
 
     <!-- Background and Surface Colors -->
-    <color name="background">#F8FAFC</color> <!-- Slate 50 -->
+    <color name="background">#F4F1EA</color> <!-- Warm Paper -->
     <color name="surface">#FFFFFF</color>
     <color name="card_background">#FFFFFF</color>
 
     <!-- Text Colors -->
-    <color name="text_primary">#0F172A</color> <!-- Slate 900 -->
-    <color name="text_secondary">#64748B</color> <!-- Slate 500 -->
-    <color name="text_muted">#94A3B8</color> <!-- Slate 400 -->
+    <color name="text_primary">#141715</color> <!-- Charcoal Ink -->
+    <color name="text_secondary">#5B605B</color> <!-- Muted Olive Slate -->
+    <color name="text_muted">#8C918B</color>
 
     <!-- Status Colors -->
-    <color name="error">#EF4444</color> <!-- Red 500 -->
-    <color name="success">#10B981</color> <!-- Emerald 500 -->
-    <color name="border_color">#E2E8F0</color> <!-- Slate 200 -->
+    <color name="error">#B91C1C</color>
+    <color name="success">#2D6A4F</color>
+    <color name="border_color">#DCD6C9</color> <!-- Warm Stone Border -->
 
     <!-- Module Card Accent Colors -->
-    <color name="timer_color">#6366F1</color> <!-- Indigo -->
-    <color name="tasks_color">#0EA5E9</color> <!-- Sky -->
-    <color name="notes_color">#8B5CF6</color> <!-- Purple -->
-    <color name="analytics_color">#10B981</color> <!-- Emerald -->
-    <color name="library_color">#F59E0B</color> <!-- Amber -->
-    <color name="profile_color">#EC4899</color> <!-- Pink -->
+    <color name="timer_color">#16423C</color> <!-- Pine -->
+    <color name="tasks_color">#C85A32</color> <!-- Terracotta -->
+    <color name="notes_color">#3B5B78</color> <!-- Slate Blue -->
+    <color name="analytics_color">#2D6A4F</color> <!-- Moss -->
+    <color name="library_color">#A16207</color> <!-- Ochre -->
+    <color name="profile_color">#7A3E52</color> <!-- Plum -->
 
     <!-- Common -->
     <color name="black">#000000</color>

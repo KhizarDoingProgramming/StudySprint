@@ -51,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
     private void setupHeader() {
         String userName = UserManager.getLoggedInUserName(this);
         tvWelcomeUser.setText(getString(R.string.welcome_user, userName));
+        AvatarHelper.bindAvatar(this, btnHeaderProfile, UserManager.getLoggedInUserAvatar(this));
 
         btnHeaderProfile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -85,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
         cardAnalytics.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Analytics: 5-day Study Streak active! 🚀", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Analytics: 5-day study streak recorded.", Toast.LENGTH_SHORT).show();
             }
         });
 
