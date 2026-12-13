@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the 2-page Assignment 2 submission PDF."""
+"""Generate the 2-page Assignment 2 submission PDF (with clickable links)."""
 from PIL import Image, ImageDraw, ImageFont
 import os
 
 W, H = 1240, 1754  # A4 @ 150dpi
+REPO_URL = "https://github.com/KhizarDoingProgramming/StudySprint"
 SS = "Submission/screenshots"
 FONT = "/usr/share/fonts/truetype/dejavu"
 f_title = ImageFont.truetype(f"{FONT}/DejaVuSans-Bold.ttf", 34)
@@ -39,7 +40,9 @@ header(d, "StudySprint - Student Productivity App", "Page 1 of 2")
 y = 120
 d.text((40, y), "Student Name: Ghulam Mustafa Khizar   Roll No.: 24-ARID-911", font=f_body, fill=DARK)
 y += 30
-d.text((40, y), "Repository: https://github.com/KhizarDoingProgramming/StudySprint", font=f_body, fill=TEAL)
+repo_line = "Repository: " + REPO_URL
+d.text((40, y), repo_line, font=f_body, fill=TEAL)
+link_rects = [(0, 40, y, 40 + int(f_body.getlength(repo_line)), y + 22)]
 y += 44
 
 d.text((40, y), "Implemented Screens", font=f_h, fill=GREEN)
@@ -131,12 +134,52 @@ gx = (W - gh.width) // 2
 p2.paste(gh, (gx, y))
 d.rectangle([gx, y, gx + gh.width, y + gh.height], outline=(200, 200, 200))
 y += gh.height + 8
-d.text((40, y), "https://github.com/KhizarDoingProgramming/StudySprint  (public repository with all project code)", font=f_small, fill=TEAL)
+footer = REPO_URL + "  (public repository with all project code)"
+d.text((40, y), footer, font=f_small, fill=TEAL)
+link_rects.append((1, 40, y, 40 + int(f_small.getlength(REPO_URL)), y + 18))
+
+
+def add_clickable_links(pdf_path, rects):
+    """Overlay URI link annotations on the raster PDF."""
+    try:
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import (
+            ArrayObject, DictionaryObject, FloatObject, NameObject, TextStringObject,
+        )
+    except ImportError:
+        print("NOTE: pypdf not installed - skipping clickable links (pip install pypdf)")
+        return
+    reader = PdfReader(pdf_path)
+    writer = PdfWriter(clone_from=pdf_path)
+    for page_idx, x1, y1, x2, y2 in rects:
+        page = writer.pages[page_idx]
+        mb = page.mediabox
+        pw, ph = float(mb.width), float(mb.height)
+        sx, sy = pw / W, ph / H
+        rect = [x1 * sx, ph - y2 * sy, x2 * sx, ph - y1 * sy]
+        annot = DictionaryObject({
+            NameObject("/Type"): NameObject("/Annot"),
+            NameObject("/Subtype"): NameObject("/Link"),
+            NameObject("/Rect"): ArrayObject([FloatObject(v) for v in rect]),
+            NameObject("/Border"): ArrayObject([FloatObject(0), FloatObject(0), FloatObject(0)]),
+            NameObject("/A"): DictionaryObject({
+                NameObject("/S"): NameObject("/URI"),
+                NameObject("/URI"): TextStringObject(REPO_URL),
+            }),
+        })
+        if NameObject("/Annots") in page:
+            page[NameObject("/Annots")].append(annot)
+        else:
+            page[NameObject("/Annots")] = ArrayObject([annot])
+    with open(pdf_path, "wb") as fh:
+        writer.write(fh)
+    print(f"Added {len(rects)} clickable link(s) to {pdf_path}")
+
 
 os.makedirs("Submission", exist_ok=True)
-p1.save("Submission/Assignment2_StudySprint.pdf", "PDF", resolution=150)
+pdf_path = "Submission/Assignment2_StudySprint.pdf"
+p1.save(pdf_path, "PDF", resolution=150, save_all=True, append_images=[p2])
+add_clickable_links(pdf_path, link_rects)
 p1.save("/tmp/opencode/page1.png")
 p2.save("/tmp/opencode/page2.png")
-# append page 2
-p1.save("Submission/Assignment2_StudySprint.pdf", "PDF", resolution=150, save_all=True, append_images=[p2])
-print("PDF written:", os.path.getsize("Submission/Assignment2_StudySprint.pdf"), "bytes")
+print("PDF written:", os.path.getsize(pdf_path), "bytes")
