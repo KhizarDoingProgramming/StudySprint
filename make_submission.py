@@ -37,7 +37,7 @@ d = ImageDraw.Draw(p1)
 header(d, "StudySprint - Student Productivity App", "Page 1 of 2")
 
 y = 120
-d.text((40, y), "Student Name: ______________________   Roll No: ______________", font=f_body, fill=DARK)
+d.text((40, y), "Student Name: Ghulam Mustafa Khizar   Roll No.: 24-ARID-911", font=f_body, fill=DARK)
 y += 30
 d.text((40, y), "Repository: https://github.com/KhizarDoingProgramming/StudySprint", font=f_body, fill=TEAL)
 y += 44
