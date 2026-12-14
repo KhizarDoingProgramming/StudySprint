@@ -55,6 +55,24 @@
             android:name=".ProfileActivity"
             android:exported="false" />
 
+        <!-- Assignment 3: data display, tabs and navigation modules -->
+        <activity
+            android:name=".TasksActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".NotesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ResourcesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AnalyticsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
