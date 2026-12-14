@@ -4,6 +4,59 @@
 
 ---
 
+## Assignment 3 - Adapters, Data Integration, Menus and Navigation
+
+This release extends Assignment 2 with data display, a real data source, three menu types, and two navigation mechanisms. All Assignment 2 screens (auth, dashboard, profile) remain fully functional.
+
+### Newly Implemented Features
+
+#### 1. Adapters (data display)
+- **`TaskAdapter` (custom, RecyclerView)** - binds task rows from SQLite onto the Task Planner lists; shows priority chips (High/Medium/Low), subject, due date, and strike-through for completed tasks.
+- **`NoteAdapter` (custom, BaseAdapter)** - binds note rows onto the 2-column Study Notes **GridView**.
+- **`ArrayAdapter` (default framework adapter)** - populates the Resource Hub **ListView** from an internal string-array (`res/values/strings.xml` -> `resource_items`).
+
+#### 2. Data Source Integration (internal - SQLite)
+- **`StudySprintDbHelper` (`SQLiteOpenHelper`)** creates `studysprint.db` with two tables:
+  - `tasks` (`_id`, `title`, `subject`, `priority`, `status`, `due_date`) - seeded with 10 sample tasks across To Do / In Progress / Done.
+  - `notes` (`_id`, `title`, `subject`, `content`) - seeded with 6 revision notes.
+- Full CRUD: insert, update (fields + status), delete, status-filtered queries (ordered by priority), and aggregate counts (`getTaskCounts()`, `getNoteCount()`).
+- Consumers: Task Planner tabs, Study Notes grid, Analytics statistics, and the dashboard Search action.
+
+#### 3. Menus
+- **Options menu** (dashboard toolbar): Search (live SQLite query over tasks + notes), Refresh, Sort by priority, About (app/student info).
+- **Context menu** (long-press a task): Edit task, Mark as done / Move back to To Do, Delete task.
+- **Popup menu** (tap a task): View details, Move to next stage, Edit task, Delete task.
+- **Popup menu** (tap a resource): Open resource, Bookmark resource, Share resource.
+
+#### 4. Navigation
+- **Tab navigation:** Task Planner uses `TabLayout` + `ViewPager2` with three tabs - **To Do / In Progress / Done** - each backed by a `TaskListFragment` (status argument) sharing one adapter class.
+- **Navigation drawer:** `DrawerLayout` + `NavigationView` on the dashboard with an avatar header (name, email, tagline) and menu entries: Dashboard, Task Planner, Study Notes, Resource Hub, Analytics, Profile, Log Out. Module cards open the same modules.
+
+### New Screens
+| Screen | Activity | UI component | Data |
+|---|---|---|---|
+| Task Planner | `TasksActivity` | Tabs + RecyclerView + FAB + add/edit dialog | SQLite `tasks` |
+| Study Notes | `NotesActivity` | GridView (2 columns) | SQLite `notes` |
+| Resource Hub | `ResourcesActivity` | ListView | Internal string-array |
+| Analytics | `AnalyticsActivity` | Stat cards + progress bar | SQLite aggregates |
+
+### Navigation Flow (Assignment 3 additions)
+
+```
+MainActivity (Dashboard + Drawer + Options Menu)
+   |-- drawer / cards --> TasksActivity   (Tabs: To Do | In Progress | Done)
+   |                          |-- tap item --> Popup Menu (details / move / edit / delete)
+   |                          |-- long press --> Context Menu (edit / mark done / delete)
+   |                          |-- FAB (+) --> Add / Edit Task dialog --> SQLite
+   |-- drawer / cards --> NotesActivity   (GridView, tap = details dialog)
+   |-- drawer / cards --> ResourcesActivity (ListView + ArrayAdapter, tap = popup menu)
+   |-- drawer / cards --> AnalyticsActivity (live SQLite counts)
+   |-- drawer / cards --> ProfileActivity  (unchanged from Assignment 2)
+   |-- options menu --> Search (SQLite query) | Refresh | Sort | About
+```
+
+---
+
 ## Assignment 2 - Android Application with Common Screens
 
 This project was developed for **Assignment 2 (Android Application Development - Java + XML)**. It implements all required screens, mandatory technical requirements, and submission deliverables.
