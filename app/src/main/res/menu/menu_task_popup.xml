@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_view_details"
+        android:title="@string/popup_view_details" />
+    <item
+        android:id="@+id/action_move_next"
+        android:title="@string/popup_move_next" />
+    <item
+        android:id="@+id/action_edit"
+        android:title="@string/popup_edit" />
+    <item
+        android:id="@+id/action_delete"
+        android:title="@string/popup_delete" />
+</menu>
