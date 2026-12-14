@@ -1,0 +1,243 @@
+package com.example.studysprint;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Internal data source (SQLite) for StudySprint.
+ * Stores study tasks and revision notes and seeds sample data on first run.
+ */
+public class StudySprintDbHelper extends SQLiteOpenHelper {
+
+    public static final String DB_NAME = "studysprint.db";
+    public static final int DB_VERSION = 1;
+
+    public static final String TABLE_TASKS = "tasks";
+    public static final String TABLE_NOTES = "notes";
+
+    public static final String COL_ID = "_id";
+    public static final String COL_TITLE = "title";
+    public static final String COL_SUBJECT = "subject";
+    public static final String COL_PRIORITY = "priority";
+    public static final String COL_STATUS = "status";
+    public static final String COL_DUE_DATE = "due_date";
+    public static final String COL_CONTENT = "content";
+
+    public static final String STATUS_TODO = "todo";
+    public static final String STATUS_DOING = "doing";
+    public static final String STATUS_DONE = "done";
+
+    public static final String PRIORITY_HIGH = "High";
+    public static final String PRIORITY_MEDIUM = "Medium";
+    public static final String PRIORITY_LOW = "Low";
+
+    private static StudySprintDbHelper instance;
+
+    public static StudySprintDbHelper getInstance(Context context) {
+        if (instance == null) {
+            instance = new StudySprintDbHelper(context.getApplicationContext());
+        }
+        return instance;
+    }
+
+    private StudySprintDbHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + TABLE_TASKS + " ("
+                + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_TITLE + " TEXT NOT NULL, "
+                + COL_SUBJECT + " TEXT NOT NULL, "
+                + COL_PRIORITY + " TEXT NOT NULL, "
+                + COL_STATUS + " TEXT NOT NULL, "
+                + COL_DUE_DATE + " TEXT NOT NULL)");
+
+        db.execSQL("CREATE TABLE " + TABLE_NOTES + " ("
+                + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_TITLE + " TEXT NOT NULL, "
+                + COL_SUBJECT + " TEXT NOT NULL, "
+                + COL_CONTENT + " TEXT NOT NULL)");
+
+        seedTasks(db);
+        seedNotes(db);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TASKS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NOTES);
+        onCreate(db);
+    }
+
+    private void seedTasks(SQLiteDatabase db) {
+        insertTaskRow(db, "Submit calculus problem set 4", "Mathematics", PRIORITY_HIGH, STATUS_TODO, "18 Dec 2026");
+        insertTaskRow(db, "Read chapter 7 - Thermodynamics", "Physics", PRIORITY_MEDIUM, STATUS_TODO, "20 Dec 2026");
+        insertTaskRow(db, "Prepare flashcards for vocabulary", "English", PRIORITY_LOW, STATUS_TODO, "22 Dec 2026");
+        insertTaskRow(db, "Draft lab report outline", "Chemistry", PRIORITY_HIGH, STATUS_TODO, "19 Dec 2026");
+
+        insertTaskRow(db, "Revise integration techniques", "Mathematics", PRIORITY_HIGH, STATUS_DOING, "17 Dec 2026");
+        insertTaskRow(db, "Watch lectures on OS scheduling", "Computer Science", PRIORITY_MEDIUM, STATUS_DOING, "21 Dec 2026");
+        insertTaskRow(db, "Group presentation slides", "Physics", PRIORITY_MEDIUM, STATUS_DOING, "23 Dec 2026");
+
+        insertTaskRow(db, "Complete trigonometry worksheet", "Mathematics", PRIORITY_MEDIUM, STATUS_DONE, "14 Dec 2026");
+        insertTaskRow(db, "Summarize chapter 3 notes", "Islamiat", PRIORITY_LOW, STATUS_DONE, "13 Dec 2026");
+        insertTaskRow(db, "Solve past paper 2024", "Chemistry", PRIORITY_HIGH, STATUS_DONE, "12 Dec 2026");
+    }
+
+    private void insertTaskRow(SQLiteDatabase db, String title, String subject,
+                               String priority, String status, String dueDate) {
+        ContentValues values = new ContentValues();
+        values.put(COL_TITLE, title);
+        values.put(COL_SUBJECT, subject);
+        values.put(COL_PRIORITY, priority);
+        values.put(COL_STATUS, status);
+        values.put(COL_DUE_DATE, dueDate);
+        db.insert(TABLE_TASKS, null, values);
+    }
+
+    private void seedNotes(SQLiteDatabase db) {
+        insertNoteRow(db, "Quadratic formula", "Mathematics", "x = (-b +/- sqrt(b^2 - 4ac)) / 2a, where a, b, c are coefficients.");
+        insertNoteRow(db, "Newton's laws", "Physics", "1) Inertia 2) F = ma 3) Every action has an equal and opposite reaction.");
+        insertNoteRow(db, "Periodic trends", "Chemistry", "Electronegativity increases across a period and decreases down a group.");
+        insertNoteRow(db, "MVC pattern", "Computer Science", "Model holds data, View renders UI, Controller handles user input.");
+        insertNoteRow(db, "Essay structure", "English", "Introduction, three body paragraphs with evidence, then a conclusion.");
+        insertNoteRow(db, "Five pillars", "Islamiat", "Shahadah, Salah, Zakat, Sawm and Hajj - core practices of Islam.");
+    }
+
+    private void insertNoteRow(SQLiteDatabase db, String title, String subject, String content) {
+        ContentValues values = new ContentValues();
+        values.put(COL_TITLE, title);
+        values.put(COL_SUBJECT, subject);
+        values.put(COL_CONTENT, content);
+        db.insert(TABLE_NOTES, null, values);
+    }
+
+    public List<TaskItem> getTasksByStatus(String status) {
+        List<TaskItem> tasks = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_TASKS, null, COL_STATUS + " = ?",
+                new String[]{status}, null, null,
+                "CASE " + COL_PRIORITY + " WHEN '" + PRIORITY_HIGH + "' THEN 0 WHEN '"
+                        + PRIORITY_MEDIUM + "' THEN 1 ELSE 2 END, " + COL_ID + " ASC");
+        while (cursor.moveToNext()) {
+            tasks.add(readTask(cursor));
+        }
+        cursor.close();
+        return tasks;
+    }
+
+    public List<TaskItem> getAllTasks() {
+        List<TaskItem> tasks = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_TASKS, null, null, null, null, null, COL_ID + " ASC");
+        while (cursor.moveToNext()) {
+            tasks.add(readTask(cursor));
+        }
+        cursor.close();
+        return tasks;
+    }
+
+    private TaskItem readTask(Cursor cursor) {
+        return new TaskItem(
+                cursor.getLong(cursor.getColumnIndexOrThrow(COL_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(COL_TITLE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(COL_SUBJECT)),
+                cursor.getString(cursor.getColumnIndexOrThrow(COL_PRIORITY)),
+                cursor.getString(cursor.getColumnIndexOrThrow(COL_STATUS)),
+                cursor.getString(cursor.getColumnIndexOrThrow(COL_DUE_DATE)));
+    }
+
+    public long insertTask(String title, String subject, String priority, String status, String dueDate) {
+        ContentValues values = new ContentValues();
+        values.put(COL_TITLE, title);
+        values.put(COL_SUBJECT, subject);
+        values.put(COL_PRIORITY, priority);
+        values.put(COL_STATUS, status);
+        values.put(COL_DUE_DATE, dueDate);
+        return getWritableDatabase().insert(TABLE_TASKS, null, values);
+    }
+
+    public void updateTask(long id, String title, String subject, String priority, String dueDate) {
+        ContentValues values = new ContentValues();
+        values.put(COL_TITLE, title);
+        values.put(COL_SUBJECT, subject);
+        values.put(COL_PRIORITY, priority);
+        values.put(COL_DUE_DATE, dueDate);
+        getWritableDatabase().update(TABLE_TASKS, values, COL_ID + " = ?",
+                new String[]{String.valueOf(id)});
+    }
+
+    public void updateTaskStatus(long id, String status) {
+        ContentValues values = new ContentValues();
+        values.put(COL_STATUS, status);
+        getWritableDatabase().update(TABLE_TASKS, values, COL_ID + " = ?",
+                new String[]{String.valueOf(id)});
+    }
+
+    public void deleteTask(long id) {
+        getWritableDatabase().delete(TABLE_TASKS, COL_ID + " = ?",
+                new String[]{String.valueOf(id)});
+    }
+
+    public int[] getTaskCounts() {
+        int[] counts = new int[3];
+        SQLiteDatabase db = getReadableDatabase();
+        String[] statuses = {STATUS_TODO, STATUS_DOING, STATUS_DONE};
+        for (int i = 0; i < statuses.length; i++) {
+            Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_TASKS
+                    + " WHERE " + COL_STATUS + " = ?", new String[]{statuses[i]});
+            if (cursor.moveToFirst()) {
+                counts[i] = cursor.getInt(0);
+            }
+            cursor.close();
+        }
+        return counts;
+    }
+
+    public int getNoteCount() {
+        Cursor cursor = getReadableDatabase().rawQuery(
+                "SELECT COUNT(*) FROM " + TABLE_NOTES, null);
+        int count = 0;
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0);
+        }
+        cursor.close();
+        return count;
+    }
+
+    public List<NoteItem> getAllNotes() {
+        List<NoteItem> notes = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_NOTES, null, null, null, null, null, COL_ID + " ASC");
+        while (cursor.moveToNext()) {
+            notes.add(new NoteItem(
+                    cursor.getLong(cursor.getColumnIndexOrThrow(COL_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_TITLE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_SUBJECT)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTENT))));
+        }
+        cursor.close();
+        return notes;
+    }
+
+    public long insertNote(String title, String subject, String content) {
+        ContentValues values = new ContentValues();
+        values.put(COL_TITLE, title);
+        values.put(COL_SUBJECT, subject);
+        values.put(COL_CONTENT, content);
+        return getWritableDatabase().insert(TABLE_NOTES, null, values);
+    }
+
+    public void deleteNote(long id) {
+        getWritableDatabase().delete(TABLE_NOTES, COL_ID + " = ?",
+                new String[]{String.valueOf(id)});
+    }
+}
