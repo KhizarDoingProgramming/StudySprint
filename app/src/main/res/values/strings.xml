@@ -61,6 +61,10 @@
     <string name="module_library_desc">Courses, references &amp; books</string>
     <string name="module_profile_title">Profile</string>
     <string name="module_profile_desc">Account settings &amp; stats</string>
+    <string name="module_cloud_title">Cloud Sync</string>
+    <string name="module_cloud_desc">REST API + offline storage</string>
+    <string name="module_browser_title">Web Browser</string>
+    <string name="module_browser_desc">WebView mini browser</string>
 
     <!-- Profile Screen -->
     <string name="profile_member_status">Active Student</string>
@@ -89,6 +93,8 @@
     <string name="nav_notes">Study Notes</string>
     <string name="nav_resources">Resource Hub</string>
     <string name="nav_analytics">Analytics</string>
+    <string name="nav_cloud_sync">Cloud Sync</string>
+    <string name="nav_browser">Web Browser</string>
     <string name="nav_profile">Profile</string>
     <string name="nav_logout">Log Out</string>
     <string name="drawer_header_tagline">Sprint to Academic Success</string>
@@ -100,7 +106,7 @@
     <string name="action_add_task">Add Task</string>
     <string name="action_sort">Sort by priority</string>
     <string name="about_title">About StudySprint</string>
-    <string name="about_message">StudySprint v2.0\nAssignment 3: Adapters, Data Sources, Menus and Navigation\n\nStudent: Ghulam Mustafa Khizar\nRoll No: 24-ARID-911\n\nPackage: com.example.studysprint</string>
+    <string name="about_message">StudySprint v3.0\nAssignment 4: Web Services, Cloud Sync and WebView\n\nStudent: Ghulam Mustafa Khizar\nRoll No: 24-ARID-911\n\nPackage: com.example.studysprint</string>
     <string name="msg_data_refreshed">Data refreshed from the local SQLite database</string>
     <string name="msg_logged_out">You have been logged out</string>
 
