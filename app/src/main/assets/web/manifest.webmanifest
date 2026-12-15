@@ -1,0 +1,17 @@
+{
+  "name": "StudySprint",
+  "short_name": "StudySprint",
+  "description": "Sprint to Academic Success - Student Productivity App",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F1EA",
+  "theme_color": "#16423C",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
