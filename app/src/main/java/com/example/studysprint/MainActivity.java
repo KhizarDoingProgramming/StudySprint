@@ -34,6 +34,8 @@ public class MainActivity extends AppCompatActivity
     private MaterialCardView cardAnalytics;
     private MaterialCardView cardResourceHub;
     private MaterialCardView cardProfileSettings;
+    private MaterialCardView cardCloudSync;
+    private MaterialCardView cardBrowser;
 
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
@@ -52,6 +54,8 @@ public class MainActivity extends AppCompatActivity
         cardAnalytics = findViewById(R.id.cardAnalytics);
         cardResourceHub = findViewById(R.id.cardResourceHub);
         cardProfileSettings = findViewById(R.id.cardProfileSettings);
+        cardCloudSync = findViewById(R.id.cardCloudSync);
+        cardBrowser = findViewById(R.id.cardBrowser);
 
         setupToolbarAndDrawer();
         setupHeader();
@@ -139,6 +143,10 @@ public class MainActivity extends AppCompatActivity
             openActivity(ResourcesActivity.class);
         } else if (itemId == R.id.nav_analytics) {
             openActivity(AnalyticsActivity.class);
+        } else if (itemId == R.id.nav_cloud_sync) {
+            openActivity(CloudSyncActivity.class);
+        } else if (itemId == R.id.nav_browser) {
+            openActivity(BrowserActivity.class);
         } else if (itemId == R.id.nav_profile) {
             openActivity(ProfileActivity.class);
         } else if (itemId == R.id.nav_logout) {
@@ -293,6 +301,20 @@ public class MainActivity extends AppCompatActivity
             @Override
             public void onClick(View v) {
                 openProfile();
+            }
+        });
+
+        cardCloudSync.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openActivity(CloudSyncActivity.class);
+            }
+        });
+
+        cardBrowser.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openActivity(BrowserActivity.class);
             }
         });
     }
