@@ -4,6 +4,64 @@
 
 ---
 
+## Assignment 4 - Web Services, Cloud Sync and WebView
+
+This release adds public REST API integration, cloud synchronisation with offline last-sync persistence, and a WebView mini browser that embeds the bundled StudySprint website. App version is bumped to **3.0** (`versionCode 3`). All Assignment 3 screens remain fully functional.
+
+### Newly Implemented Features
+
+#### 1. Web Services (JSONPlaceholder REST API)
+- **`ApiClient`** - lightweight `HttpURLConnection` client with `GET` / `POST` / `PUT` / `DELETE` helpers, JSON request/response handling, and a `Callback` interface. Network calls run on an `ExecutorService` and results are delivered on the main thread via `Handler(Looper.getMainLooper())`.
+- **`INTERNET` permission** declared in `AndroidManifest.xml`.
+- Public endpoint: `https://jsonplaceholder.typicode.com`.
+
+#### 2. Cloud Sync screen (`CloudSyncActivity`)
+- **GET** - pulls `/todos?_limit=5` from the cloud and imports them into the local SQLite `tasks` table via `StudySprintDbHelper.insertTask`.
+- **POST** - pushes a sample task to `/todos` (returns `201 Created`).
+- **PUT** - updates `/todos/1` (returns `200 OK`).
+- **DELETE** - deletes `/todos/5` (returns `200 OK`).
+- Request log shows method, path, HTTP status and imported titles.
+- **Last successful sync** timestamp is saved in `SharedPreferences` (`cloud_sync_prefs` / `last_sync_at`) so it survives app restarts.
+
+#### 3. WebView Mini Browser (`BrowserActivity`)
+- URL bar + **GO** button for arbitrary URLs (requires `INTERNET`).
+- **STUDYSPRINT SITE** button loads the bundled site from `app/src/main/assets/web/` (`index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `icon.svg`).
+- Back button walks the WebView history before leaving the screen.
+
+#### 4. Dashboard and Navigation wiring
+- New dashboard cards: **Cloud Sync** and **Web Browser**.
+- New drawer entries: **Cloud Sync** and **Web Browser**.
+- New vector icons: `ic_cloud.xml`, `ic_web.xml`.
+- About message and version bumped to **StudySprint v3.0**.
+
+### Postman API Testing Evidence
+
+| Method | Endpoint | Status | Screenshot |
+|---|---|---|---|
+| GET | `/todos/1` | 200 OK (631 ms) | `Submission/screenshots/a4_postman_get.png` |
+| POST | `/todos` | 201 Created (1.09 s) | `Submission/screenshots/a4_postman_post.png` |
+| PUT | `/todos/1` | 200 OK (1.38 s) | `Submission/screenshots/a4_postman_put.png` |
+| DELETE | `/todos/5` | 200 OK (853 ms) | `Submission/screenshots/a4_postman_delete.png` |
+
+### Device Screenshots
+
+| Screen | File |
+|---|---|
+| Dashboard with Cloud Sync + Web Browser cards | `Submission/screenshots/a4_dashboard.png` |
+| Cloud Sync (GET imported 5 tasks, last-sync saved) | `Submission/screenshots/a4_cloud_sync.png` |
+| Web Browser loading bundled StudySprint site | `Submission/screenshots/a4_browser.png` |
+
+### Navigation Flow (Assignment 4 additions)
+
+```
+MainActivity (Dashboard + Drawer)
+   |-- card / drawer --> CloudSyncActivity  (GET | POST | PUT | DELETE + SharedPreferences)
+   |-- card / drawer --> BrowserActivity    (URL bar + GO | STUDYSPRINT SITE -> assets/web)
+   |-- all Assignment 3 modules unchanged
+```
+
+---
+
 ## Assignment 3 - Adapters, Data Integration, Menus and Navigation
 
 This release extends Assignment 2 with data display, a real data source, three menu types, and two navigation mechanisms. All Assignment 2 screens (auth, dashboard, profile) remain fully functional.
