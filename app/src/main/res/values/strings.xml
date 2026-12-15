@@ -194,4 +194,32 @@
     <string name="stat_notes">Saved Notes</string>
     <string name="analytics_subtitle">Live statistics from the StudySprint SQLite database</string>
     <string name="analytics_completion">Completion rate: %1$d%%</string>
+
+    <!-- Assignment 4: Cloud Sync (web services) -->
+    <string name="title_cloud_sync">Cloud Sync</string>
+    <string name="cloud_sync_subtitle">Synchronise tasks with the JSONPlaceholder REST API (GET, POST, PUT, DELETE). Last-sync time is saved in SharedPreferences so it survives restarts.</string>
+    <string name="cloud_api_label">REST endpoint</string>
+    <string name="cloud_api_endpoint">https://jsonplaceholder.typicode.com</string>
+    <string name="cloud_last_sync_label">Last successful sync</string>
+    <string name="cloud_never_synced">Never synced yet</string>
+    <string name="cloud_actions_label">API Actions</string>
+    <string name="btn_pull_cloud">GET - Pull tasks from cloud</string>
+    <string name="btn_push_cloud">POST - Push a task to cloud</string>
+    <string name="btn_put_cloud">PUT (update)</string>
+    <string name="btn_delete_cloud">DELETE</string>
+    <string name="cloud_log_label">Request log</string>
+    <string name="cloud_log_empty">Requests will appear here…</string>
+    <string name="msg_cloud_pull">%1$d task(s) imported from the cloud</string>
+    <string name="msg_cloud_push">Task pushed to the cloud (HTTP 201)</string>
+    <string name="msg_cloud_put">Remote record updated (HTTP 200)</string>
+    <string name="msg_cloud_delete">Remote record deleted (HTTP 200)</string>
+    <string name="err_cloud_network">Network error - check your connection</string>
+
+    <!-- Assignment 4: WebView mini browser -->
+    <string name="title_browser">Web Browser</string>
+    <string name="browser_hint">Enter a URL…</string>
+    <string name="browser_go">Go</string>
+    <string name="browser_home">StudySprint site</string>
+    <string name="msg_browser_loaded">Loaded: %1$s</string>
+    <string name="msg_browser_error">Could not load page</string>
 </resources>
