@@ -76,10 +76,15 @@
             android:name=".AnalyticsActivity"
             android:exported="false" />
 
-        <!-- Assignment 4: cloud sync (web services) -->
+        <!-- Assignment 4: cloud sync (web services) + WebView browser -->
         <activity
             android:name=".CloudSyncActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".BrowserActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
     </application>
 
