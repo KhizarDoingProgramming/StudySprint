@@ -76,6 +76,11 @@
             android:name=".AnalyticsActivity"
             android:exported="false" />
 
+        <!-- Assignment 4: cloud sync (web services) -->
+        <activity
+            android:name=".CloudSyncActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
