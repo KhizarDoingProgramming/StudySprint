@@ -1,4 +1,4 @@
-const CACHE_NAME = "studysprint-web-v7-logo";
+const CACHE_NAME = "studysprint-web-v8-page-s";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
