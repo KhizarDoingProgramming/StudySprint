@@ -1,7 +1,7 @@
 # StudySprint 4.0 — Resource Verification
 
-**Verification date:** 2027-01-01  
-**Catalogue source:** `app/src/main/java/com/example/studysprint/data/ResourceCatalogue.java`  
+**Verification date:** 2027-01-01
+**Catalogue source:** `app/src/main/java/com/example/studysprint/data/ResourceCatalogue.java`
 **Database seed:** DB version 3, `teachers` and `educational_resources`
 
 ## What shipped
