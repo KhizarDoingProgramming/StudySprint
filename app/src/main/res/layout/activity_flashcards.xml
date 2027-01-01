@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/background" android:orientation="vertical">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbarCards"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary" app:navigationIcon="@drawable/ic_back"
+        app:title="@string/title_flashcards" app:titleTextColor="@color/white" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/tvCardMeta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="13sp" />
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardFlash"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:layout_marginTop="14dp" android:clickable="true" android:focusable="true"
+            app:cardBackgroundColor="@color/card_background" app:cardCornerRadius="28dp"
+            app:cardElevation="0dp" app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center" android:orientation="vertical" android:padding="24dp">
+                <TextView android:id="@+id/tvCardSide" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/primary" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvCardText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:gravity="center"
+                    android:textColor="@color/text_primary" android:textSize="21sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvCardHint" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:text="@string/flashcard_tap_flip"
+                    android:textColor="@color/text_muted" android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:id="@+id/rowQuality" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="horizontal" android:visibility="gone">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnQualityHard"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/btn_hard" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnQualityGood"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/btn_good" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnQualityEasy"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/btn_easy" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAddCard"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/btn_add_flashcard" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAllCards"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:layout_weight="1" android:text="@string/btn_all_cards" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
