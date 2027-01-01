@@ -70,7 +70,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/stat_total_tasks"
-                            android:textColor="#D1E2DD"
+                            android:textColor="#E8E2F5"
                             android:textSize="13sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -104,7 +104,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/stat_done"
-                            android:textColor="#D9F0E6"
+                            android:textColor="#FFE9E2"
                             android:textSize="13sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
