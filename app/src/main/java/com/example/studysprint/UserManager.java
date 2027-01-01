@@ -19,13 +19,63 @@ public class UserManager {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
+    // StudySprint 4.0 security: passwords are stored as salted SHA-256
+    // hashes ("sha256:<saltHex>:<hashHex>"), never plaintext. Legacy
+    // plaintext values from v3.0 are upgraded on first successful login.
+    // (A real backend with proper auth remains the long-term answer.)
+    private static String hashPassword(String password) {
+        try {
+            byte[] salt = new byte[16];
+            new java.security.SecureRandom().nextBytes(salt);
+            return "sha256:" + toHex(salt) + ":" + toHex(digest(salt, password));
+        } catch (Exception e) {
+            throw new IllegalStateException("Password hashing unavailable", e);
+        }
+    }
+
+    private static boolean verifyPassword(String stored, String candidate) {
+        if (stored == null || candidate == null) return false;
+        if (!stored.startsWith("sha256:")) {
+            return stored.equals(candidate); // legacy v3 plaintext, upgraded by caller
+        }
+        String[] parts = stored.split(":");
+        if (parts.length != 3) return false;
+        try {
+            byte[] expected = fromHex(parts[2]);
+            byte[] actual = digest(fromHex(parts[1]), candidate);
+            return java.security.MessageDigest.isEqual(expected, actual);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static byte[] digest(byte[] salt, String password) throws Exception {
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+        md.update(salt);
+        return md.digest(password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    private static String toHex(byte[] bytes) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : bytes) sb.append(String.format("%02x", b));
+        return sb.toString();
+    }
+
+    private static byte[] fromHex(String hex) {
+        byte[] out = new byte[hex.length() / 2];
+        for (int i = 0; i < out.length; i++) {
+            out[i] = (byte) Integer.parseInt(hex.substring(i * 2, i * 2 + 2), 16);
+        }
+        return out;
+    }
+
     private static void ensureDefaultAdmin(Context context) {
         SharedPreferences prefs = getPrefs(context);
         String passwordKey = "user_" + DEFAULT_ADMIN_EMAIL + "_password";
         if (!prefs.contains(passwordKey)) {
             prefs.edit()
                     .putString("user_" + DEFAULT_ADMIN_EMAIL + "_name", DEFAULT_ADMIN_NAME)
-                    .putString(passwordKey, DEFAULT_ADMIN_PASSWORD)
+                    .putString(passwordKey, hashPassword(DEFAULT_ADMIN_PASSWORD))
                     .apply();
         }
     }
@@ -39,7 +89,7 @@ public class UserManager {
         SharedPreferences.Editor editor = getPrefs(context).edit();
         String normalizedEmail = email.trim().toLowerCase();
         editor.putString("user_" + normalizedEmail + "_name", name.trim());
-        editor.putString("user_" + normalizedEmail + "_password", password);
+        editor.putString("user_" + normalizedEmail + "_password", hashPassword(password));
         editor.apply();
         return true;
     }
@@ -48,7 +98,13 @@ public class UserManager {
         ensureDefaultAdmin(context);
         String normalizedEmail = email.trim().toLowerCase();
         String storedPassword = getPrefs(context).getString("user_" + normalizedEmail + "_password", null);
-        return storedPassword != null && storedPassword.equals(password);
+        boolean ok = verifyPassword(storedPassword, password);
+        if (ok && storedPassword != null && !storedPassword.startsWith("sha256:")) {
+            getPrefs(context).edit()
+                    .putString("user_" + normalizedEmail + "_password", hashPassword(password))
+                    .apply();
+        }
+        return ok;
     }
 
     public static boolean emailExists(Context context, String email) {
@@ -65,7 +121,7 @@ public class UserManager {
         }
 
         SharedPreferences.Editor editor = getPrefs(context).edit();
-        editor.putString("user_" + normalizedEmail + "_password", newPassword);
+        editor.putString("user_" + normalizedEmail + "_password", hashPassword(newPassword));
         editor.apply();
         return true;
     }

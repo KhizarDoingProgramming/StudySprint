@@ -84,7 +84,39 @@ public class NotesActivity extends AppCompatActivity {
             }
         });
 
+        findViewById(R.id.fabAddNote).setOnClickListener(v -> showAddNoteDialog());
         loadNotes();
+    }
+
+    // StudySprint 4.0: notes can finally be created in-app (insertNote was dead code).
+    private void showAddNoteDialog() {
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        final android.widget.EditText etTitle = new android.widget.EditText(this);
+        etTitle.setHint(R.string.hint_task_title);
+        final android.widget.EditText etSubject = new android.widget.EditText(this);
+        etSubject.setHint(R.string.hint_task_subject);
+        final android.widget.EditText etContent = new android.widget.EditText(this);
+        etContent.setHint(R.string.hint_type_here);
+        etContent.setMinLines(3);
+        box.addView(etTitle); box.addView(etSubject); box.addView(etContent);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.action_add_note)
+                .setView(box)
+                .setPositiveButton(R.string.dialog_save, (d, w) -> {
+                    String title = etTitle.getText().toString().trim();
+                    String subject = etSubject.getText().toString().trim();
+                    String content = etContent.getText().toString().trim();
+                    if (title.isEmpty() || content.isEmpty()) {
+                        Toast.makeText(this, R.string.err_empty_field, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    dbHelper.insertNote(title, subject.isEmpty() ? "General" : subject, content);
+                    Toast.makeText(this, R.string.msg_note_saved, Toast.LENGTH_SHORT).show();
+                    loadNotes();
+                })
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .show();
     }
 
     private void loadNotes() {

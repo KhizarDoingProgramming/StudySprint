@@ -1,36 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Primary Colors (Editorial Pine & Terracotta) -->
-    <color name="primary">#16423C</color> <!-- Deep Pine -->
-    <color name="primary_dark">#0E2D29</color> <!-- Dark Pine -->
-    <color name="primary_light">#E4ECEA</color> <!-- Soft Sage Tint -->
-    <color name="secondary">#C85A32</color> <!-- Burnt Terracotta -->
-    <color name="accent">#2D6A4F</color> <!-- Forest Moss -->
+    <!-- StudySprint 4.0 design system: soft Gen-Z pastel, readable contrast -->
+    <color name="primary">#6C5CE7</color> <!-- Soft Violet -->
+    <color name="primary_dark">#4A3FBF</color>
+    <color name="primary_light">#E9E5FF</color> <!-- Lavender Tint -->
+    <color name="secondary">#FF8FAB</color> <!-- Bubblegum Pink -->
+    <color name="accent">#2EC4B6</color> <!-- Mint -->
+    <color name="accent_peach">#FFB26B</color>
+    <color name="accent_sky">#5EB1EF</color>
+    <color name="accent_lemon">#FFD166</color>
 
-    <!-- Background and Surface Colors -->
-    <color name="background">#F4F1EA</color> <!-- Warm Paper -->
+    <color name="background">#FFF8F0</color> <!-- Warm Cream -->
     <color name="surface">#FFFFFF</color>
     <color name="card_background">#FFFFFF</color>
 
-    <!-- Text Colors -->
-    <color name="text_primary">#141715</color> <!-- Charcoal Ink -->
-    <color name="text_secondary">#5B605B</color> <!-- Muted Olive Slate -->
-    <color name="text_muted">#8C918B</color>
+    <color name="text_primary">#26222E</color>
+    <color name="text_secondary">#5F5A6E</color>
+    <color name="text_muted">#8E89A3</color>
 
-    <!-- Status Colors -->
-    <color name="error">#B91C1C</color>
-    <color name="success">#2D6A4F</color>
-    <color name="border_color">#DCD6C9</color> <!-- Warm Stone Border -->
+    <color name="error">#D64545</color>
+    <color name="success">#1E9E8A</color>
+    <color name="border_color">#EDE4F5</color>
 
-    <!-- Module Card Accent Colors -->
-    <color name="timer_color">#16423C</color> <!-- Pine -->
-    <color name="tasks_color">#C85A32</color> <!-- Terracotta -->
-    <color name="notes_color">#3B5B78</color> <!-- Slate Blue -->
-    <color name="analytics_color">#2D6A4F</color> <!-- Moss -->
-    <color name="library_color">#A16207</color> <!-- Ochre -->
-    <color name="profile_color">#7A3E52</color> <!-- Plum -->
+    <color name="timer_color">#6C5CE7</color>
+    <color name="tasks_color">#FF8FAB</color>
+    <color name="notes_color">#5EB1EF</color>
+    <color name="analytics_color">#2EC4B6</color>
+    <color name="library_color">#FFB26B</color>
+    <color name="profile_color">#C77DFF</color>
 
-    <!-- Common -->
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
 </resources>

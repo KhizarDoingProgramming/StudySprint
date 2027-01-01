@@ -3,6 +3,7 @@ package com.example.studysprint;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -20,6 +21,9 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.navigation.NavigationView;
 
+import com.example.studysprint.data.model.AcademicProfile;
+import com.example.studysprint.data.repository.AcademicRepository;
+
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity
@@ -36,6 +40,9 @@ public class MainActivity extends AppCompatActivity
     private MaterialCardView cardProfileSettings;
     private MaterialCardView cardCloudSync;
     private MaterialCardView cardBrowser;
+    private MaterialCardView cardAcademicProfile;
+    private TextView tvAcademicCardTitle;
+    private TextView tvAcademicCardDesc;
 
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
@@ -56,16 +63,21 @@ public class MainActivity extends AppCompatActivity
         cardProfileSettings = findViewById(R.id.cardProfileSettings);
         cardCloudSync = findViewById(R.id.cardCloudSync);
         cardBrowser = findViewById(R.id.cardBrowser);
+        cardAcademicProfile = findViewById(R.id.cardAcademicProfile);
+        tvAcademicCardTitle = findViewById(R.id.tvAcademicCardTitle);
+        tvAcademicCardDesc = findViewById(R.id.tvAcademicCardDesc);
 
         setupToolbarAndDrawer();
         setupHeader();
         setupModuleCards();
+        setupAcademicCard();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         setupHeader();
+        refreshAcademicCard();
     }
 
     // ------------------------------------------------------------------
@@ -135,6 +147,8 @@ public class MainActivity extends AppCompatActivity
         if (itemId == R.id.nav_dashboard) {
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
+        } else if (itemId == R.id.nav_academic) {
+            openActivity(AcademicProfileActivity.class);
         } else if (itemId == R.id.nav_tasks) {
             openActivity(TasksActivity.class);
         } else if (itemId == R.id.nav_notes) {
@@ -147,6 +161,18 @@ public class MainActivity extends AppCompatActivity
             openActivity(CloudSyncActivity.class);
         } else if (itemId == R.id.nav_browser) {
             openActivity(BrowserActivity.class);
+        } else if (itemId == R.id.nav_learn) {
+            openActivity(LearnHubActivity.class);
+        } else if (itemId == R.id.nav_toolkit) {
+            openActivity(ToolkitActivity.class);
+        } else if (itemId == R.id.nav_exam) {
+            openActivity(ExamPreparationActivity.class);
+        } else if (itemId == R.id.nav_flashcards) {
+            openActivity(FlashcardsActivity.class);
+        } else if (itemId == R.id.nav_career) {
+            openActivity(CareerActivity.class);
+        } else if (itemId == R.id.nav_timer) {
+            openActivity(SprintTimerActivity.class);
         } else if (itemId == R.id.nav_profile) {
             openActivity(ProfileActivity.class);
         } else if (itemId == R.id.nav_logout) {
@@ -172,7 +198,7 @@ public class MainActivity extends AppCompatActivity
     // ------------------------------------------------------------------
 
     private void showSearchDialog() {
-        final TextView input = new TextView(this);
+        final android.widget.EditText input = new android.widget.EditText(this);
         int padding = (int) (20 * getResources().getDisplayMetrics().density);
         input.setPadding(padding, padding / 2, padding, 0);
         input.setHint(R.string.search_hint);
@@ -265,7 +291,7 @@ public class MainActivity extends AppCompatActivity
         cardSprintTimer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Sprint Timer: 25-min Pomodoro session ready!", Toast.LENGTH_SHORT).show();
+                openActivity(SprintTimerActivity.class);
             }
         });
 
@@ -317,12 +343,28 @@ public class MainActivity extends AppCompatActivity
                 openActivity(BrowserActivity.class);
             }
         });
+
+        findViewById(R.id.cardLearn).setOnClickListener(v -> openActivity(LearnHubActivity.class));
+        findViewById(R.id.cardToolkit).setOnClickListener(v -> openActivity(ToolkitActivity.class));
+        findViewById(R.id.cardExamPrep).setOnClickListener(v -> openActivity(ExamPreparationActivity.class));
+        findViewById(R.id.cardCareer).setOnClickListener(v -> openActivity(CareerActivity.class));
     }
 
     private void setupHeader() {
         String userName = UserManager.getLoggedInUserName(this);
         tvWelcomeUser.setText(getString(R.string.welcome_user, userName));
         AvatarHelper.bindAvatar(this, btnHeaderProfile, UserManager.getLoggedInUserAvatar(this));
+
+        final TextView tvStreak = findViewById(R.id.tvStreak);
+        new com.example.studysprint.data.repository.StudyRepository(this)
+                .loadStreak(UserManager.getLoggedInUserEmail(this),
+                        new com.example.studysprint.data.repository.BaseRepository.Callback<Integer>() {
+                            @Override public void onSuccess(Integer streak) {
+                                tvStreak.setText(streak > 0
+                                        ? getString(R.string.streak_label, streak) : "");
+                            }
+                            @Override public void onError(String message) { tvStreak.setText(""); }
+                        });
 
         btnHeaderProfile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -339,6 +381,66 @@ public class MainActivity extends AppCompatActivity
 
     private void openActivity(Class<?> target) {
         startActivity(new Intent(MainActivity.this, target));
+        UiAnimations.transition(this);
+    }
+
+    // ------------------------------------------------------------------
+    // StudySprint 4.0: academic profile setup / summary card.
+    // Non-blocking: existing users keep full access to v3 features and
+    // can dismiss the prompt; the drawer entry always remains.
+    // ------------------------------------------------------------------
+
+    private static final String PREFS_ACADEMIC_CARD = "academic_card_prefs";
+
+    private void setupAcademicCard() {
+        cardAcademicProfile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openActivity(AcademicProfileActivity.class);
+            }
+        });
+        findViewById(R.id.btnDismissAcademicCard).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getSharedPreferences(PREFS_ACADEMIC_CARD, MODE_PRIVATE).edit()
+                        .putBoolean(dismissedKey(), true).apply();
+                cardAcademicProfile.setVisibility(View.GONE);
+            }
+        });
+    }
+
+    private String dismissedKey() {
+        return "dismissed_" + UserManager.getLoggedInUserEmail(this);
+    }
+
+    private void refreshAcademicCard() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_ACADEMIC_CARD, MODE_PRIVATE);
+        final boolean dismissed = prefs.getBoolean(dismissedKey(), false);
+        new AcademicRepository(this).loadProfile(UserManager.getLoggedInUserEmail(this),
+                new com.example.studysprint.data.repository.BaseRepository.Callback<AcademicProfile>() {
+                    @Override
+                    public void onSuccess(AcademicProfile profile) {
+                        if (profile == null) {
+                            cardAcademicProfile.setVisibility(
+                                    dismissed ? View.GONE : View.VISIBLE);
+                            tvAcademicCardTitle.setText(R.string.academic_setup_title);
+                            tvAcademicCardDesc.setText(R.string.academic_setup_desc);
+                        } else {
+                            cardAcademicProfile.setVisibility(View.VISIBLE);
+                            tvAcademicCardTitle.setText(getString(
+                                    R.string.academic_summary_title,
+                                    profile.getDegreeLabel(), profile.getCurrentSemester()));
+                            tvAcademicCardDesc.setText(getString(
+                                    R.string.academic_summary_desc, profile.getUniversity()));
+                        }
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        // Keep the dashboard usable even if the profile read fails.
+                        cardAcademicProfile.setVisibility(dismissed ? View.GONE : View.VISIBLE);
+                    }
+                });
     }
 
     private void confirmLogout() {

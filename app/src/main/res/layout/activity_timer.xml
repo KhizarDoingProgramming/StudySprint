@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/background" android:orientation="vertical">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbarTimer"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary" app:navigationIcon="@drawable/ic_back"
+        app:title="@string/title_timer" app:titleTextColor="@color/white" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:orientation="vertical" android:padding="24dp">
+        <TextView android:id="@+id/tvTimerMode" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/timer_focus" android:textColor="@color/primary" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvTimerClock" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="25:00"
+            android:textColor="@color/text_primary" android:textSize="72sp" android:textStyle="bold" />
+        <ProgressBar android:id="@+id/progressTimer" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:max="100" android:progress="0" />
+        <TextView android:id="@+id/tvTimerSessions" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:textColor="@color/text_secondary" android:textSize="14sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnTimerToggle"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/btn_start" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnTimerReset"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/btn_reset" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnTimer25"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="25 min" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnTimer50"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" android:layout_weight="1" android:text="50 min" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

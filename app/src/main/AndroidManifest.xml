@@ -76,6 +76,12 @@
             android:name=".AnalyticsActivity"
             android:exported="false" />
 
+        <!-- StudySprint 4.0 Phase 2: academic profile onboarding -->
+        <activity
+            android:name=".AcademicProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Assignment 4: cloud sync (web services) + WebView browser -->
         <activity
             android:name=".CloudSyncActivity"
@@ -85,6 +91,27 @@
             android:name=".BrowserActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- StudySprint 4.0 phases 3-9 -->
+        <activity android:name=".LearnHubActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AcademicLibraryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SubjectDetailActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ResourceListActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TeacherDirectoryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".VideoPlayerActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ToolkitActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CalculatorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TemplateActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ChecklistActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SprintTimerActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ExamPreparationActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".QuizActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AddQuestionActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".FlashcardsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CareerActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ApplicationTrackerActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CvBuilderActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".GlobalSearchActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
 
     </application>
 
