@@ -131,6 +131,7 @@ public class MainActivity extends AppCompatActivity
             return true;
         } else if (itemId == R.id.action_about) {
             new AlertDialog.Builder(this)
+                    .setIcon(R.drawable.ic_studysprint_logo)
                     .setTitle(R.string.about_title)
                     .setMessage(R.string.about_message)
                     .setPositiveButton(R.string.btn_close, null)
