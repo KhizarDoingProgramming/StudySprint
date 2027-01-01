@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Window background shown before SplashActivity draws: brand gradient + centred logo, no white flash. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_splash" />
+    <item
+        android:width="168dp"
+        android:height="168dp"
+        android:gravity="center"
+        android:drawable="@drawable/ic_studysprint_logo" />
+</layer-list>

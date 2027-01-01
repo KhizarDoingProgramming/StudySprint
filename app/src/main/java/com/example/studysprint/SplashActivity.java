@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -15,6 +17,16 @@ public class SplashActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+
+        // Smooth brand entrance: logo pops in like a launch, text fades up after it.
+        Animation logoPop = AnimationUtils.loadAnimation(this, R.anim.logo_pop);
+        findViewById(R.id.ivSplashLogo).startAnimation(logoPop);
+        Animation titleFade = AnimationUtils.loadAnimation(this, R.anim.fade_up);
+        titleFade.setStartOffset(220);
+        findViewById(R.id.tvSplashTitle).startAnimation(titleFade);
+        Animation taglineFade = AnimationUtils.loadAnimation(this, R.anim.fade_up);
+        taglineFade.setStartOffset(380);
+        findViewById(R.id.tvSplashTagline).startAnimation(taglineFade);
 
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override

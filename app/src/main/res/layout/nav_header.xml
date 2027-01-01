@@ -7,12 +7,26 @@
     android:orientation="vertical"
     android:padding="20dp">
 
-    <ImageView
-        android:id="@+id/ivDrawerAvatar"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:contentDescription="@string/title_profile"
-        android:src="@drawable/ic_avatar_cat" />
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_studysprint_logo" />
+
+        <ImageView
+            android:id="@+id/ivDrawerAvatar"
+            android:layout_marginStart="12dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/title_profile"
+            android:src="@drawable/ic_avatar_cat" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvDrawerName"
