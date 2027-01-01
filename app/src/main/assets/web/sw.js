@@ -1,4 +1,4 @@
-const CACHE_NAME = "studysprint-web-v5";
+const CACHE_NAME = "studysprint-web-v6-4.0";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

@@ -147,7 +147,9 @@ function showScreen(screenId) {
     document.getElementById("tv-welcome-user").textContent =
       `Welcome, ${UserManager.getLoggedInUserName()}`;
     refreshAvatarImages();
-  } else if (screenId === "screen-profile") {
+  }
+  if (window.SS_onShow) window.SS_onShow(screenId);
+  if (screenId === "screen-profile") {
     document.getElementById("tv-profile-name").textContent = UserManager.getLoggedInUserName();
     document.getElementById("tv-profile-email").textContent = UserManager.getLoggedInUserEmail();
     refreshAvatarImages();
@@ -317,12 +319,8 @@ document.getElementById("link-login-from-reg").addEventListener("click", () => s
 document.getElementById("link-login-from-forgot").addEventListener("click", () => showScreen("screen-login"));
 document.getElementById("link-login-from-reset").addEventListener("click", () => showScreen("screen-login"));
 
-// Dashboard actions
-document.querySelectorAll(".module-card[data-toast]").forEach((card) => {
-  card.addEventListener("click", () => showToast(card.dataset.toast));
-});
+// Dashboard actions (feature cards are wired in features.js)
 document.getElementById("btn-header-profile").addEventListener("click", () => showScreen("screen-profile"));
-document.getElementById("card-profile-settings").addEventListener("click", () => showScreen("screen-profile"));
 document.getElementById("btn-back-dashboard").addEventListener("click", () => showScreen("screen-dashboard"));
 
 // Avatar picker modal
