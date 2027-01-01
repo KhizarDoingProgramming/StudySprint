@@ -1,31 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- StudySprint logo: original cute rocket launching from an open book. -->
+<!-- StudySprint Page-S logo: two turning-page ribbons form the S. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:pathData="M0,0h108v108h-108z">
-        <aapt:attr name="android:fillColor">
-            <gradient android:startX="0" android:startY="0" android:endX="108" android:endY="108" android:type="linear">
-                <item android:color="#6C5CE7" android:offset="0" />
-                <item android:color="#9B5DE5" android:offset="0.55" />
-                <item android:color="#FF8FAB" android:offset="1" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <path
-        android:pathData="M3,18a13,13 0 1,0 26,0a13,13 0 1,0 -26,0z"
-        android:fillColor="#1AFFFFFF" />
-    <path
-        android:pathData="M79,90a17,17 0 1,0 34,0a17,17 0 1,0 -34,0z"
-        android:fillColor="#1AFFFFFF" />
-    <path
-        android:pathData="M85,16a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z"
-        android:fillColor="#38FFD166" />
-    <path
-        android:pathData="M7,86a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z"
-        android:fillColor="#382EC4B6" />
+    <path android:pathData="M0,0h108v108h-108z" android:fillColor="#241B4D" />
 </vector>
