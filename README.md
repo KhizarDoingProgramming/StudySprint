@@ -331,6 +331,17 @@ MainActivity (Dashboard)                                                     |
 
 ### Web Preview (optional)
 
+The web/PWA version (`web/`, mirrored byte-for-byte in `app/src/main/assets/web/`)
+carries the full StudySprint 4.0 feature set: academic profile, Academic Library,
+Teacher Directory, Gate Smashers, in-app YouTube video learning, Free Courses,
+bookmarks/history, global search, Student Toolkit calculators/templates, Exam Prep
+quizzes + timed mocks, SM-2 flashcards, Career Center, Pomodoro timer, tasks,
+notes and analytics — all state in `localStorage`. Its catalogue data
+(`web/data.js`: 95 subjects, 22 teachers, 81 verified resources, 40 questions,
+23 roadmaps) is generated from the Android Java catalogues; regenerate after
+catalogue changes with `python3 web/generate-data.py`, then re-copy `web/` into
+`app/src/main/assets/web/`.
+
 A browser-based preview of the app is available for quick viewing:
 
 1. Run `./serve-web.sh` from the project root.
