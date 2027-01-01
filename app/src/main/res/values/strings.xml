@@ -280,7 +280,7 @@
     <string name="subject_detail_subtitle">Verified lectures, courses and resources for this subject</string>
     <string name="subject_resources_empty">No verified resources for this subject yet. We only add links we have checked — check back soon 🌱</string>
     <string name="btn_subject_actions">Study actions</string>
-    <string name="action_add_task">Add a study task</string>
+    <string name="action_add_study_task">Add a study task</string>
     <string name="action_add_note">Add a note</string>
     <string name="action_add_flashcard">Create a flashcard</string>
     <string name="action_take_quiz">Take a quiz on this subject</string>
