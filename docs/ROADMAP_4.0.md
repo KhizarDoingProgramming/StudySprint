@@ -41,45 +41,45 @@ evolution path.
 - JVM unit tests for catalogue integrity and validation.
 - Version bumped to 4.0 (versionCode 4).
 
-## Phase 3 — Academic Library + resource catalogue
+## Phase 3 — Academic Library + resource catalogue ✅ implemented
 
 - `AcademicLibraryActivity`: Degree → Semester → Subject → resources,
   driven by the Phase 2 profile/subjects.
-- New tables: `teachers`, `educational_resources`, `playlists`,
-  `bookmarked_resources` with stable IDs, indexes, verification fields
-  (provider, type, difficulty, language, free/paid, last-verified date,
-  availability) and a catalogue format that can later be refreshed from a
-  remote content service without an APK update.
-- Subject detail screen: overview, videos, teachers, playlists, courses,
-  notes/PDFs, practice, quizzes, important topics, exam prep, books,
-  websites, career relevance.
-- Searchable resource database; **only verified real URLs**, each checked
-  before inclusion. Start with a small, high-quality verified set per
-  subject rather than a large unverified one.
+- DB v3 tables include `teachers`, `educational_resources`,
+  `resource_bookmarks`, `video_history` and `course_progress`, with stable
+  catalogue keys, indexes, provider/type/difficulty/language/cost fields,
+  last-verified date and availability.
+- Subject detail shows verified resources for the exact curriculum subject
+  and connects to task, note, flashcard and quiz actions.
+- Seeded catalogue: 81 resources and 22 teacher/channel entries verified
+  on 2027-01-01. See `docs/RESOURCE_VERIFICATION.md` for counts, method,
+  exclusions and refresh rules.
 
-## Phase 4 — Teacher Directory, Gate Smashers, YouTube learning
+## Phase 4 — Teacher Directory, Gate Smashers, YouTube learning ✅ implemented
 
-- `TeacherDirectoryActivity`: verified channels/teachers for CS and BBA,
-  organised by degree/subject/topic/language/level; follow/bookmark,
-  subject playlists, search. No false affiliation claims.
-- Dedicated Gate Smashers section for CS subjects with verified playlists
-  and topic search.
-- Video learning via the official YouTube IFrame Player API in a properly
-  configured WebView: fullscreen, controls, loading/error states, external
-  YouTube fallback, recently watched, bookmarks, subject playlists.
-  No scraping, no downloads, no API keys in the APK; subject-aware search
-  uses official APIs only where a key can be kept server-side.
+- `TeacherDirectoryActivity`: 22 verified CS/BBA/both-degree teacher and
+  channel entries with degree filter, search, details and provider-resource
+  navigation. No affiliation is claimed.
+- Dedicated Gate Smashers section: channel, website, free learning library
+  and 19 verified subject playlists.
+- Video Learning includes playlists, videos and channels. Playback uses
+  the official YouTube IFrame embed with fullscreen, loading state,
+  external fallback, history and bookmarks. No scraping, downloads or API
+  keys in the APK. Catalogue search is local; live YouTube API search is
+  not faked without a server-side key.
 
-## Phase 5 — Free Course Directory
+## Phase 5 — Free Course Directory ✅ implemented
 
-- `FreeCoursesActivity`: verified courses from CS50, MIT OCW, NPTEL,
-  OpenLearn, freeCodeCamp, Khan Academy, Cisco, Microsoft Learn, AWS
-  Skill Builder, Google, etc.
-- Honest cost classification: completely free / free learning with paid
-  certificate / free audit / paid. In-app progress tracking without
-  pretending to know provider-side completion.
+- Free Courses is a mode of `ResourceListActivity` with 29 verified course
+  entries from providers including CS50, MIT OCW, NPTEL, OpenLearn,
+  freeCodeCamp, Khan Academy, Cisco, Microsoft Learn and Google.
+- Cost labels distinguish free learning, paid certificates/exams, optional
+  verified certificates, free samples and mixed free/paid catalogues.
+  Progress is self-reported locally and never presented as provider-side
+  completion. AWS Skill Builder was excluded because its exact HTTPS course
+  URL was not verified in this pass.
 
-## Phase 6 — Student Toolkit + Exam Preparation Center
+## Phase 6 — Student Toolkit + Exam Preparation Center ✅ implemented
 
 - CS tools: snippet library, DSA checklist, complexity reference, SQL
   practice links, Git/GitHub resources, project ideas, interview prep,
@@ -89,20 +89,21 @@ evolution path.
   model canvas templates; case studies; Excel resources.
 - Shared: GPA/CGPA, attendance, percentage, unit converter, citation
   generator, assignment/presentation planners, exam countdown, timetable.
-- `ExamPreparationActivity`: subject question banks (MCQ/short/long),
-  timed mock exams, explanations, score history, weak-topic detection,
-  bookmarks, custom questions, student-uploaded past papers. No invented
-  official papers.
+- `ExamPreparationActivity`: 40 original CS/BBA MCQs with explanations,
+  subject and mixed quizzes, timed mocks, score history, weak-topic
+  detection, question bookmarks and custom questions. No invented official
+  papers. A dedicated past-paper upload library is not implemented yet.
 - Every calculator mathematically correct with input validation and tests.
 
-## Phase 7 — Flashcards, spaced repetition, analytics
+## Phase 7 — Flashcards, spaced repetition, analytics ✅ implemented
 
-- Flashcard decks (including manual note → flashcard), transparent spaced
-  repetition scheduling (no fake "AI" claims), daily revision queue,
-  topic mastery, weak-topic identification, reminders.
-- Learning analytics connected to subjects, videos, quizzes and revision.
+- Flashcards with flip animation, Hard/Good/Easy grading, transparent
+  SM-2-style scheduling (no fake "AI" claims), daily due queue and mastery.
+- Activity log and daily streak connect quizzes, reviews, Pomodoro,
+  calculators, courses, resources and applications. Dedicated reminders
+  and a separate analytics dashboard are not implemented yet.
 
-## Phase 8 — Career Development Center
+## Phase 8 — Career Development Center ✅ implemented
 
 - CS and BBA career roadmaps (skills, courses, projects, portfolio,
   interview prep, tools, milestones).
@@ -110,22 +111,28 @@ evolution path.
   preparation, LinkedIn/portfolio checklists, certification tracker.
 - No employment promises, no fabricated job listings.
 
-## Phase 9 — Connect the ecosystem
+## Phase 9 — Connect the ecosystem ✅ implemented
 
-- Tasks, calendar, notes, Pomodoro, goals, notifications, streaks and
-  achievements linked to subjects/resources: watch a lecture → bookmark →
-  task → notes → flashcards → quiz → scheduled revision → progress.
-- Global academic search across subjects, topics, teachers, videos,
-  playlists, courses, notes, flashcards, questions and roadmaps, with
-  degree/semester/subject/type/teacher/language/difficulty/free-paid filters.
+- Subject pages link resources to tasks, notes, flashcards and quizzes;
+  notes can be created in-app; Sprint Timer is a real Pomodoro timer;
+  bookmarks, watch history, course progress and streaks persist locally.
+- Global search covers subjects, resources, teachers, flashcards, quiz
+  questions and career roadmaps. A calendar, notification/reminder system
+  and achievements beyond streak/session counts remain future work.
 
-## Phase 10 — QA, security, performance, release
+## Phase 10 — QA, security, performance, release ⚠️ implemented; device QA pending
 
-- Full test pass (profiles, search, playback, bookmarks, calculators,
-  migrations, offline behaviour, v3 regressions) on real devices.
-- Security review — including the known v3 issue of plaintext passwords
-  in SharedPreferences (see AUDIT_v3.md) — performance work, accessibility
-  and theme polish (light/dark/system, accent), release preparation.
+- Gen-Z pastel design system, rounded shapes, DayNight dark theme and
+  smooth transitions/list/card/flip animations.
+- Salted SHA-256 password storage with legacy upgrade on login; credential
+  preferences excluded from backup and device transfer.
+- JVM tests, static resource/reference review, aapt2 resource compilation
+  and stub-classpath Java compilation are used when the VM cannot run the
+  full Gradle/Android build. A real-device pass in Android Studio is still
+  required before release.
+- Known security/product limits: local-only auth, seeded admin account,
+  tokenless forgot-password flow, legacy tasks/notes shared across local
+  accounts, and no accent picker or separate theme selector.
 
 ## Cross-cutting (when justified, not before)
 

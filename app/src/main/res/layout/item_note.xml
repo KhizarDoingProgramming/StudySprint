@@ -6,7 +6,7 @@
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="@color/card_background"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="24dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/border_color"
     app:strokeWidth="1dp">

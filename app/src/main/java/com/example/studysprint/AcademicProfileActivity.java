@@ -137,7 +137,7 @@ public class AcademicProfileActivity extends AppCompatActivity
 
     private void loadExistingProfile() {
         progressSubjects.setVisibility(View.VISIBLE);
-        repository.loadProfile(userEmail, new AcademicRepository.Callback<AcademicProfile>() {
+        repository.loadProfile(userEmail, new com.example.studysprint.data.repository.BaseRepository.Callback<AcademicProfile>() {
             @Override
             public void onSuccess(AcademicProfile profile) {
                 existingProfile = profile;
@@ -173,7 +173,7 @@ public class AcademicProfileActivity extends AppCompatActivity
         progressSubjects.setVisibility(View.VISIBLE);
         tvSubjectsEmpty.setVisibility(View.GONE);
         repository.loadSubjects(userEmail, degree, semester,
-                new AcademicRepository.Callback<List<Subject>>() {
+                new com.example.studysprint.data.repository.BaseRepository.Callback<List<Subject>>() {
                     @Override
                     public void onSuccess(List<Subject> subjects) {
                         // Ignore stale results if the user changed degree/semester.
@@ -226,7 +226,7 @@ public class AcademicProfileActivity extends AppCompatActivity
                     }
                     repository.addCustomSubject(userEmail, selectedDegree(),
                             selectedSemester(), name, code,
-                            new AcademicRepository.Callback<Subject>() {
+                            new com.example.studysprint.data.repository.BaseRepository.Callback<Subject>() {
                                 @Override
                                 public void onSuccess(Subject subject) {
                                     toast(getString(R.string.msg_custom_subject_added,
@@ -251,7 +251,7 @@ public class AcademicProfileActivity extends AppCompatActivity
                 .setMessage(getString(R.string.dialog_remove_subject_msg, subject.getName()))
                 .setPositiveButton(R.string.btn_remove_subject, (dialog, which) ->
                         repository.deleteCustomSubject(userEmail, subject.getId(),
-                                new AcademicRepository.Callback<Boolean>() {
+                                new com.example.studysprint.data.repository.BaseRepository.Callback<Boolean>() {
                                     @Override
                                     public void onSuccess(Boolean result) {
                                         toast(getString(R.string.msg_custom_subject_removed,
@@ -286,7 +286,7 @@ public class AcademicProfileActivity extends AppCompatActivity
 
         btnSave.setEnabled(false);
         repository.saveProfile(profile, subjectAdapter.getSelectedSubjectIds(),
-                new AcademicRepository.Callback<AcademicProfile>() {
+                new com.example.studysprint.data.repository.BaseRepository.Callback<AcademicProfile>() {
                     @Override
                     public void onSuccess(AcademicProfile saved) {
                         btnSave.setEnabled(true);

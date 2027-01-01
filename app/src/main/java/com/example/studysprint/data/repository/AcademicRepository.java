@@ -4,8 +4,6 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import android.os.Handler;
-import android.os.Looper;
 
 import com.example.studysprint.StudySprintDbHelper;
 import com.example.studysprint.data.AcademicValidator;
@@ -16,8 +14,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Repository for the academic profile + subject catalogue (4.0 Phase 2).
@@ -26,20 +22,10 @@ import java.util.concurrent.Executors;
  * work runs on a background executor; results are delivered on the main
  * thread, following the same pattern as {@code ApiClient}.
  */
-public class AcademicRepository {
-
-    public interface Callback<T> {
-        void onSuccess(T result);
-        void onError(String message);
-    }
-
-    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
-    private static final Handler MAIN = new Handler(Looper.getMainLooper());
-
-    private final StudySprintDbHelper dbHelper;
+public class AcademicRepository extends BaseRepository {
 
     public AcademicRepository(Context context) {
-        this.dbHelper = StudySprintDbHelper.getInstance(context);
+        super(context);
     }
 
     // ------------------------------------------------------------------
@@ -270,34 +256,7 @@ public class AcademicRepository {
         });
     }
 
-    // ------------------------------------------------------------------
-    // Plumbing
-    // ------------------------------------------------------------------
-
-    private interface Work<T> {
-        T execute() throws Exception;
-    }
-
-    private <T> void runAsync(final Callback<T> callback, final Work<T> work) {
-        EXECUTOR.execute(new Runnable() {
-            @Override public void run() {
-                try {
-                    final T result = work.execute();
-                    MAIN.post(new Runnable() {
-                        @Override public void run() { callback.onSuccess(result); }
-                    });
-                } catch (final Exception e) {
-                    final String message = e.getMessage() == null
-                            ? "Something went wrong. Please try again." : e.getMessage();
-                    MAIN.post(new Runnable() {
-                        @Override public void run() { callback.onError(message); }
-                    });
-                }
-            }
-        });
-    }
-
     private static String normalize(String email) {
-        return email == null ? "" : email.trim().toLowerCase();
+        return norm(email);
     }
 }

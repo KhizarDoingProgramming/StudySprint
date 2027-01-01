@@ -4,7 +4,7 @@
 
 ---
 
-## StudySprint 4.0 - Academic Platform for CS & BBA (Phase 1 + 2)
+## StudySprint 4.0 - Academic Platform for CS & BBA (Complete)
 
 StudySprint is being upgraded from the v3.0 assignment build into an academic
 learning platform for **Computer Science** and **BBA** students, in phases
@@ -45,6 +45,88 @@ strengths, risks/tech debt, and the target layered architecture
 2. Pick CS or BBA, enter your university, semester and academic year.
 3. Tick this semester's subjects, add any custom subjects, and save.
 4. The dashboard card then shows your degree/semester; tap it to edit.
+
+---
+
+### Phases 3-5 - Academic Library, Teachers, Video Learning, Free Courses
+- **Learn hub** with Academic Library (degree -> semester -> subject ->
+  verified resources), Teacher Directory, a dedicated **Gate Smashers**
+  section, Video Learning, Free Courses, Bookmarks and Recently Watched.
+- The starter catalogue contains **81 verified resources** (43 CS, 36 BBA,
+  2 for both) and **22 teacher/channel entries**, all checked on
+  **2027-01-01**. It includes 23 playlists, 18 channels, 29 courses and
+  11 websites; the dedicated Gate Smashers section has 22 entries,
+  including 19 subject playlists. Provider, type, difficulty, language,
+  specific free/paid-certificate label and last-verified date are stored in
+  the DB. No fabricated links; broken links can be reported in-app. See
+  `docs/RESOURCE_VERIFICATION.md`.
+- Videos play through the **official YouTube IFrame embed** (fullscreen,
+  external YouTube fallback, watch history, bookmarks). No API keys in the
+  APK, no scraping, no offline/background playback promises.
+- Course progress tracking (Not started / In progress / Completed) is kept
+  locally and never pretends to know provider-side completion.
+
+### Phase 6 - Student Toolkit + Exam Preparation
+- Calculators (GPA, CGPA, attendance + target planner, percentage, unit
+  converter, financial ratios, break-even, margin/markup, simple+compound
+  interest, PV/FV, business statistics, marketing KPIs) — validated inputs,
+  unit-tested maths.
+- Templates/planners: SWOT, Business Model Canvas, citation generator,
+  assignment/presentation planners, exam countdown, timetable generator,
+  code snippets, project ideas, programming roadmaps, DSA checklist.
+- **Exam Preparation**: subject-wise MCQ practice, mixed quizzes, timed
+  mock exams, explanations, score history, weak-topic reports, question
+  bookmarks, and add-your-own questions. Built-in bank: 40 original
+  CS/BBA questions with explanations (not copied exam papers).
+
+### Phase 7 - Flashcards & Smart Revision
+- Flashcard decks with flip animation, Hard/Good/Easy grading and a
+  transparent SM-2-style spaced-repetition schedule (ordinary scheduling
+  logic, no fake AI claims), daily due queue and mastery percentages.
+- Daily streaks from real activity (quizzes, reviews, Pomodoro, courses).
+
+### Phase 8 - Career Development Center
+- 23 career roadmaps (12 CS + 11 BBA): skills, courses, projects,
+  portfolio, interview prep, tools, milestones.
+- Internship/job application tracker, CV builder (copy/share, academic
+  profile auto-filled), LinkedIn/portfolio/interview checklists.
+- No employment promises and no fabricated job listings.
+
+### Phase 9 - Connected Ecosystem + Global Search
+- Subject pages connect to tasks, notes, flashcards and quizzes; notes can
+  now be created in-app; the Sprint Timer is a real Pomodoro timer.
+- **Global search** across subjects, resources, teachers, courses,
+  flashcards, questions and career roadmaps.
+
+### Phase 10 - QA, Security, Design
+- Gen-Z pastel design system: rounded cards/buttons, soft violet/pink/mint
+  palette, deep-plum dark theme, smooth activity transitions, staggered
+  list animations, card press micro-interactions, flip animation.
+- Passwords are now stored as **salted SHA-256 hashes** (legacy plaintext
+  upgraded on login); credential prefs are excluded from backup/transfer.
+- Database is at **version 3** with additive migrations only — v3.0 tasks,
+  notes and accounts survive upgrading.
+- 31 JVM unit tests cover the curriculum and resource catalogues,
+  validation, calculators, spaced repetition, quiz scoring and
+  question-bank integrity.
+
+### Known limitations (honest)
+- No backend yet: accounts are local to the device, so there is no
+  cross-device sync and password reset cannot verify identity by email.
+  The repository layer is the seam where a backend will slot in.
+- Resource catalogue is intentionally a verified starter set, not an
+  exhaustive library. Links and course runs can change after verification;
+  broken-link reports are stored locally, and a future content service is
+  the right place for refreshes without an APK update.
+- YouTube search inside the app searches the verified catalogue; full
+  YouTube API search needs a server-side key and is not faked.
+- There is no dedicated past-paper upload library, calendar/reminder system,
+  accent picker or separate theme selector yet. Dark mode follows the
+  system DayNight setting, and streaks/activity tracking are implemented.
+- Local authentication is improved but not equivalent to backend auth: the
+  seeded local admin account and tokenless forgot-password flow remain
+  known limitations, and legacy tasks/notes are still shared across local
+  accounts on the same device.
 
 ---
 

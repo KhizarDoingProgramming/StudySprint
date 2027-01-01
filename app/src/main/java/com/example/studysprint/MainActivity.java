@@ -161,6 +161,18 @@ public class MainActivity extends AppCompatActivity
             openActivity(CloudSyncActivity.class);
         } else if (itemId == R.id.nav_browser) {
             openActivity(BrowserActivity.class);
+        } else if (itemId == R.id.nav_learn) {
+            openActivity(LearnHubActivity.class);
+        } else if (itemId == R.id.nav_toolkit) {
+            openActivity(ToolkitActivity.class);
+        } else if (itemId == R.id.nav_exam) {
+            openActivity(ExamPreparationActivity.class);
+        } else if (itemId == R.id.nav_flashcards) {
+            openActivity(FlashcardsActivity.class);
+        } else if (itemId == R.id.nav_career) {
+            openActivity(CareerActivity.class);
+        } else if (itemId == R.id.nav_timer) {
+            openActivity(SprintTimerActivity.class);
         } else if (itemId == R.id.nav_profile) {
             openActivity(ProfileActivity.class);
         } else if (itemId == R.id.nav_logout) {
@@ -186,7 +198,7 @@ public class MainActivity extends AppCompatActivity
     // ------------------------------------------------------------------
 
     private void showSearchDialog() {
-        final TextView input = new TextView(this);
+        final android.widget.EditText input = new android.widget.EditText(this);
         int padding = (int) (20 * getResources().getDisplayMetrics().density);
         input.setPadding(padding, padding / 2, padding, 0);
         input.setHint(R.string.search_hint);
@@ -279,7 +291,7 @@ public class MainActivity extends AppCompatActivity
         cardSprintTimer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Sprint Timer: 25-min Pomodoro session ready!", Toast.LENGTH_SHORT).show();
+                openActivity(SprintTimerActivity.class);
             }
         });
 
@@ -331,12 +343,28 @@ public class MainActivity extends AppCompatActivity
                 openActivity(BrowserActivity.class);
             }
         });
+
+        findViewById(R.id.cardLearn).setOnClickListener(v -> openActivity(LearnHubActivity.class));
+        findViewById(R.id.cardToolkit).setOnClickListener(v -> openActivity(ToolkitActivity.class));
+        findViewById(R.id.cardExamPrep).setOnClickListener(v -> openActivity(ExamPreparationActivity.class));
+        findViewById(R.id.cardCareer).setOnClickListener(v -> openActivity(CareerActivity.class));
     }
 
     private void setupHeader() {
         String userName = UserManager.getLoggedInUserName(this);
         tvWelcomeUser.setText(getString(R.string.welcome_user, userName));
         AvatarHelper.bindAvatar(this, btnHeaderProfile, UserManager.getLoggedInUserAvatar(this));
+
+        final TextView tvStreak = findViewById(R.id.tvStreak);
+        new com.example.studysprint.data.repository.StudyRepository(this)
+                .loadStreak(UserManager.getLoggedInUserEmail(this),
+                        new com.example.studysprint.data.repository.BaseRepository.Callback<Integer>() {
+                            @Override public void onSuccess(Integer streak) {
+                                tvStreak.setText(streak > 0
+                                        ? getString(R.string.streak_label, streak) : "");
+                            }
+                            @Override public void onError(String message) { tvStreak.setText(""); }
+                        });
 
         btnHeaderProfile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -353,6 +381,7 @@ public class MainActivity extends AppCompatActivity
 
     private void openActivity(Class<?> target) {
         startActivity(new Intent(MainActivity.this, target));
+        UiAnimations.transition(this);
     }
 
     // ------------------------------------------------------------------
@@ -388,7 +417,7 @@ public class MainActivity extends AppCompatActivity
         SharedPreferences prefs = getSharedPreferences(PREFS_ACADEMIC_CARD, MODE_PRIVATE);
         final boolean dismissed = prefs.getBoolean(dismissedKey(), false);
         new AcademicRepository(this).loadProfile(UserManager.getLoggedInUserEmail(this),
-                new AcademicRepository.Callback<AcademicProfile>() {
+                new com.example.studysprint.data.repository.BaseRepository.Callback<AcademicProfile>() {
                     @Override
                     public void onSuccess(AcademicProfile profile) {
                         if (profile == null) {
