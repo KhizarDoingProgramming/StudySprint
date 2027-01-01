@@ -124,7 +124,7 @@
     $("video-actions").innerHTML =
       `<a class="btn-soft solid" style="text-decoration:none" href="${esc(r.url)}" target="_blank" rel="noopener">Open in YouTube ↗</a>
        <button type="button" class="btn-soft pink" id="video-bookmark">${isBookmarked(r.key) ? "🔖 Saved" : "🤍 Save"}</button>
-       <button type="button" class="btn-soft mint" id="video-task">✅ Add study task</button>
+       <button type="button" class="btn-soft amber" id="video-task">✅ Add study task</button>
        <button type="button" class="btn-soft" id="video-flash">🃏 Make flashcard</button>`;
     $("video-bookmark").addEventListener("click", (e) => { e.target.textContent = toggleBookmark(r.key) ? "🔖 Saved" : "🤍 Save"; });
     $("video-task").addEventListener("click", () => { addTask("Watch: " + r.title, r.subject || ""); showToast("Task added ✅"); });
@@ -170,7 +170,7 @@
       <div class="list-card"><h3>Add a custom subject ✨</h3>
       <input class="text-input" id="ac-custom-name" placeholder="Subject name" style="margin-top:8px">
       <input class="text-input" id="ac-custom-code" placeholder="Course code (optional)" style="margin-top:8px">
-      <div class="row-gap"><button type="button" class="btn-soft mint" id="ac-add-custom">+ Add subject</button></div></div>
+      <div class="row-gap"><button type="button" class="btn-soft amber" id="ac-add-custom">+ Add subject</button></div></div>
       <button type="button" class="btn-primary" id="ac-save">Save academic profile 💾</button>`;
     function renderSubjects() {
       const list = D.subjects.filter((s) => s.degree === degree && s.semester === semester);
@@ -227,7 +227,7 @@
     openFeature(name, list.length + " verified resources · " + qs.length + " practice questions", (body) => {
       body.innerHTML = `
         <div class="row-gap" style="margin:0">
-          <button type="button" class="btn-soft mint" id="sj-task">✅ Add study task</button>
+          <button type="button" class="btn-soft amber" id="sj-task">✅ Add study task</button>
           <button type="button" class="btn-soft" id="sj-note">🗒️ New note</button>
           <button type="button" class="btn-soft pink" id="sj-flash">🃏 Flashcard</button>
           ${qs.length ? `<button type="button" class="btn-soft solid" id="sj-quiz">📝 Quiz (${qs.length})</button>` : ""}
@@ -497,7 +497,7 @@
           if (!g("author") || !g("year") || !g("title")) return showToast("Author, year and title are required");
           const ref = `${g("author")} (${g("year")}). ${g("title")}. ${g("source")}${g("url") ? " " + g("url") : ""}`;
           $("cit-out").innerHTML = `<div class="calc-result">${esc(ref)}</div>
-            <div class="row-gap"><button type="button" class="btn-soft mint" id="cit-copy">Copy</button></div>`;
+            <div class="row-gap"><button type="button" class="btn-soft amber" id="cit-copy">Copy</button></div>`;
           $("cit-copy").addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(ref); showToast("Copied 📋"); });
         });
       } else if (id === "countdown" || id === "assignment" || id === "presentation") {
@@ -600,7 +600,7 @@
       <div class="row-gap" style="margin:0">
         <button type="button" class="btn-soft solid" id="ex-mixed">🔀 Mixed quiz (10)</button>
         <button type="button" class="btn-soft pink" id="ex-mock">⏱️ Timed mock (10 · 10 min)</button>
-        <button type="button" class="btn-soft mint" id="ex-add">➕ Add question</button>
+        <button type="button" class="btn-soft amber" id="ex-add">➕ Add question</button>
       </div>
       <h2 class="section-heading">Subject quizzes</h2>
       ${subjects.map((s) => `<button type="button" class="subject-row" data-ex-subject="${esc(s)}" style="text-align:left;font:inherit;color:inherit">
@@ -736,7 +736,7 @@
         <div class="center-row" id="fc-grade" style="visibility:hidden">
           <button type="button" class="btn-soft pink" data-grade="2">😖 Hard</button>
           <button type="button" class="btn-soft" data-grade="4">🙂 Good</button>
-          <button type="button" class="btn-soft mint" data-grade="5">😎 Easy</button>
+          <button type="button" class="btn-soft amber" data-grade="5">😎 Easy</button>
         </div>`;
       $("fc-card").addEventListener("click", () => {
         flipped = !flipped;
@@ -784,7 +784,7 @@
         ${sec("🛠️ Required skills", r.skills)}${sec("🎓 Recommended courses", r.courses)}
         ${sec("💼 Projects & experience", r.projects)}${sec("🖼️ Portfolio", r.portfolio)}
         ${sec("🎤 Interview prep", r.interview)}${sec("🧰 Tools", r.tools)}${sec("🏁 Milestones", r.milestones)}
-        <div class="row-gap"><button type="button" class="btn-soft mint" id="rm-task">✅ Add milestone task</button></div></div>`;
+        <div class="row-gap"><button type="button" class="btn-soft amber" id="rm-task">✅ Add milestone task</button></div></div>`;
       $("rm-task").addEventListener("click", () => { addTask(r.title + " roadmap: next milestone", "Career"); showToast("Task added ✅"); });
     });
   }
@@ -797,7 +797,7 @@
         <button type="button" class="btn-soft solid" id="car-tracker">📌 Application tracker</button>
         <button type="button" class="btn-soft" id="car-cv">📄 CV builder</button>
         <button type="button" class="btn-soft pink" id="car-li">LinkedIn checklist</button>
-        <button type="button" class="btn-soft mint" id="car-pf">Portfolio checklist</button>
+        <button type="button" class="btn-soft amber" id="car-pf">Portfolio checklist</button>
         <button type="button" class="btn-soft" id="car-iv">Interview checklist</button>
       </div>`;
     function render() {
@@ -829,7 +829,7 @@
         $("ap-list").innerHTML = apps.length ? apps.map((a) =>
           `<div class="list-card"><h3>${esc(a.title)}</h3><p>${esc(a.org)} · added ${esc(a.date)}</p>
            <div class="row-gap"><span class="tag">${esc(a.status)}</span>
-           <button type="button" class="btn-soft mint" data-advance="${a.id}">Advance →</button>
+           <button type="button" class="btn-soft amber" data-advance="${a.id}">Advance →</button>
            <button type="button" class="btn-soft pink" data-del-app="${a.id}">Delete</button></div></div>`).join("")
           : empty("📌", "Nothing tracked yet — add your first internship or job application.");
         $("ap-list").querySelectorAll("[data-advance]").forEach((b) => b.addEventListener("click", () => {
@@ -873,7 +873,7 @@
         const text = [g.name, g.headline, g.email, "", "EDUCATION", g.education, "", "SKILLS", g.skills, "",
           "PROJECTS", g.projects, "", "EXPERIENCE", g.experience].filter((x) => x !== undefined).join("\n");
         $("cv-out").innerHTML = `<div class="calc-result" style="white-space:pre-wrap;font-weight:500;font-size:14px">${esc(text)}</div>
-          <div class="row-gap"><button type="button" class="btn-soft mint" id="cv-copy">Copy CV 📋</button></div>`;
+          <div class="row-gap"><button type="button" class="btn-soft amber" id="cv-copy">Copy CV 📋</button></div>`;
         $("cv-copy").addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(text); showToast("CV copied 📋"); });
       });
     });
@@ -894,7 +894,7 @@
           <circle id="timer-arc" cx="115" cy="115" r="104" fill="none" stroke="url(#tgrad)" stroke-width="13" stroke-linecap="round"
             stroke-dasharray="${2 * Math.PI * 104}" stroke-dashoffset="0"/>
           <defs><linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#6C5CE7"/><stop offset="100%" stop-color="#FF8FAB"/></linearGradient></defs>
+            <stop offset="0%" stop-color="#241B4D"/><stop offset="100%" stop-color="#FF7A66"/></linearGradient></defs>
         </svg>
         <div class="timer-time"><span id="timer-clock">25:00</span><small id="timer-label">${esc(timerState.label)}</small></div>
       </div>
@@ -1029,7 +1029,7 @@
       <p>Streaks grow when you study, quiz, review flashcards or finish a focus session each day.</p>
       <div class="row-gap"><button type="button" class="btn-soft solid" data-go="timer">Start a sprint</button>
       <button type="button" class="btn-soft pink" data-go="flashcards">Review cards</button>
-      <button type="button" class="btn-soft mint" data-go="exam">Take a quiz</button></div></div>`;
+      <button type="button" class="btn-soft amber" data-go="exam">Take a quiz</button></div></div>`;
     body.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => navigate(b.dataset.go)));
   }
 

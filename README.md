@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/studysprint-logo.svg" alt="StudySprint logo — a cute rocket launching from an open book" width="180" />
+  <img src="docs/assets/studysprint-logo.svg" alt="StudySprint Page-S logo — two turning pages forming an S" width="180" />
 </p>
 
 <h1 align="center">StudySprint</h1>
-<p align="center"><strong>Your CS + BBA learning universe ✨</strong></p>
+<p align="center"><strong>Turn the page. Sprint ahead.</strong></p>
 
 **StudySprint** is a modern Android application designed to help students organize their academic life, track study sessions, manage tasks, and optimize learning productivity.
 
@@ -104,9 +104,10 @@ strengths, risks/tech debt, and the target layered architecture
   flashcards, questions and career roadmaps.
 
 ### Phase 10 - QA, Security, Design
-- Gen-Z pastel design system: rounded cards/buttons, soft violet/pink/mint
-  palette, deep-plum dark theme, smooth activity transitions, staggered
-  list animations, card press micro-interactions, flip animation.
+- Page-S brand design system (see `docs/BRAND.md`): ink, paper, coral and
+  lemon — no green — rounded cards/buttons, deep-ink dark theme, smooth
+  activity transitions, staggered list animations, card press
+  micro-interactions, flip animation.
 - Passwords are now stored as **salted SHA-256 hashes** (legacy plaintext
   upgraded on login); credential prefs are excluded from backup/transfer.
 - Database is at **version 3** with additive migrations only — v3.0 tasks,

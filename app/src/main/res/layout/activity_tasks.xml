@@ -28,7 +28,7 @@
             app:tabIndicatorHeight="3dp"
             app:tabMode="fixed"
             app:tabSelectedTextColor="@color/white"
-            app:tabTextColor="#B7C9C5" />
+            app:tabTextColor="#CFC9E8" />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewPagerTasks"

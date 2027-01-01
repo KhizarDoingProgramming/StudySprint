@@ -1,33 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- StudySprint 4.0 design system: soft Gen-Z pastel, readable contrast -->
-    <color name="primary">#6C5CE7</color> <!-- Soft Violet -->
-    <color name="primary_dark">#4A3FBF</color>
-    <color name="primary_light">#E9E5FF</color> <!-- Lavender Tint -->
-    <color name="secondary">#FF8FAB</color> <!-- Bubblegum Pink -->
-    <color name="accent">#2EC4B6</color> <!-- Mint -->
-    <color name="accent_peach">#FFB26B</color>
-    <color name="accent_sky">#5EB1EF</color>
-    <color name="accent_lemon">#FFD166</color>
+    <!-- StudySprint Page-S brand: ink, paper, coral, lemon. No green. -->
+    <color name="brand_ink">#241B4D</color>
+    <color name="brand_paper">#FFF6E9</color>
+    <color name="brand_coral">#FF7A66</color>
+    <color name="brand_lemon">#FFC94D</color>
 
-    <color name="background">#FFF8F0</color> <!-- Warm Cream -->
+    <color name="primary">#241B4D</color> <!-- Ink -->
+    <color name="primary_dark">#171233</color>
+    <color name="primary_light">#ECE8FA</color> <!-- Ink Tint -->
+    <color name="secondary">#FF7A66</color> <!-- Coral -->
+    <color name="accent">#E8A33D</color> <!-- Amber (lemon, deepened for contrast) -->
+    <color name="accent_peach">#FFB59E</color>
+    <color name="accent_sky">#8B82D6</color> <!-- Ink Violet -->
+    <color name="accent_lemon">#FFC94D</color>
+
+    <color name="background">#FFF6E9</color> <!-- Paper -->
     <color name="surface">#FFFFFF</color>
     <color name="card_background">#FFFFFF</color>
 
-    <color name="text_primary">#26222E</color>
-    <color name="text_secondary">#5F5A6E</color>
-    <color name="text_muted">#8E89A3</color>
+    <color name="text_primary">#241B4D</color>
+    <color name="text_secondary">#5A5478</color>
+    <color name="text_muted">#8B86A6</color>
 
     <color name="error">#D64545</color>
-    <color name="success">#1E9E8A</color>
-    <color name="border_color">#EDE4F5</color>
+    <color name="success">#C47F0A</color> <!-- Amber, not green -->
+    <color name="border_color">#EFE0D2</color>
 
-    <color name="timer_color">#6C5CE7</color>
-    <color name="tasks_color">#FF8FAB</color>
-    <color name="notes_color">#5EB1EF</color>
-    <color name="analytics_color">#2EC4B6</color>
-    <color name="library_color">#FFB26B</color>
-    <color name="profile_color">#C77DFF</color>
+    <color name="timer_color">#241B4D</color>
+    <color name="tasks_color">#FF7A66</color>
+    <color name="notes_color">#6E64B8</color>
+    <color name="analytics_color">#E8A33D</color>
+    <color name="library_color">#E88B6D</color>
+    <color name="profile_color">#E85D4A</color>
 
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>

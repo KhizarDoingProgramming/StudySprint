@@ -4,8 +4,8 @@
   "description": "CS + BBA academic learning platform: library, Gate Smashers, courses, toolkit, exam prep, flashcards, career",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FFF8F0",
-  "theme_color": "#6C5CE7",
+  "background_color": "#FFF6E9",
+  "theme_color": "#241B4D",
   "icons": [
     {
       "src": "./icon-192.png",

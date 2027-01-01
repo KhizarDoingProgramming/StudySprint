@@ -122,8 +122,9 @@ evolution path.
 
 ## Phase 10 — QA, security, performance, release ⚠️ implemented; device QA pending
 
-- Gen-Z pastel design system, rounded shapes, DayNight dark theme and
-  smooth transitions/list/card/flip animations.
+- Page-S brand design system (ink/paper/coral/lemon, no green; see
+  `docs/BRAND.md`), rounded shapes, DayNight dark theme and smooth
+  transitions/list/card/flip animations.
 - Salted SHA-256 password storage with legacy upgrade on login; credential
   preferences excluded from backup and device transfer.
 - JVM tests, static resource/reference review, aapt2 resource compilation
