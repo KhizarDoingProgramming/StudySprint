@@ -106,7 +106,7 @@
     <string name="action_add_task">Add Task</string>
     <string name="action_sort">Sort by priority</string>
     <string name="about_title">About StudySprint</string>
-    <string name="about_message">StudySprint v3.0\nAssignment 4: Web Services, Cloud Sync and WebView\n\nStudent: Ghulam Mustafa Khizar\nRoll No: 24-ARID-911\n\nPackage: com.example.studysprint</string>
+    <string name="about_message">StudySprint v4.0\nAcademic platform for CS and BBA students\n\nStudent: Ghulam Mustafa Khizar\nRoll No: 24-ARID-911\n\nPackage: com.example.studysprint</string>
     <string name="msg_data_refreshed">Data refreshed from the local SQLite database</string>
     <string name="msg_logged_out">You have been logged out</string>
 
@@ -228,4 +228,45 @@
     <string name="browser_home">StudySprint site</string>
     <string name="msg_browser_loaded">Loaded: %1$s</string>
     <string name="msg_browser_error">Could not load page</string>
+
+    <!-- StudySprint 4.0 Phase 2: academic profile -->
+    <string name="title_academic_profile">Academic Profile</string>
+    <string name="nav_academic">Academic Profile</string>
+    <string name="module_academic_title">Academic Profile</string>
+    <string name="module_academic_desc">Degree, semester &amp; subjects</string>
+    <string name="academic_intro">Tell StudySprint what you study so your library, revision and career tools match your degree and semester. You can change this anytime.</string>
+    <string name="label_degree">Degree</string>
+    <string name="degree_cs">Computer Science</string>
+    <string name="degree_bba">BBA</string>
+    <string name="hint_university">University</string>
+    <string name="label_semester">Current semester</string>
+    <string name="semester_label">Semester %1$d</string>
+    <string name="hint_academic_year">Academic year</string>
+    <string name="helper_academic_year">For example 2026-27</string>
+    <string name="hint_study_goals">Study goals (optional)</string>
+    <string name="label_my_subjects">My subjects</string>
+    <string name="label_subjects_for">Subjects — %1$s, Semester %2$d</string>
+    <string name="subjects_hint">Tick the subjects you are taking this semester. The list is a standard curriculum template — add your own subjects if your university differs.</string>
+    <string name="subjects_empty">No subjects found for this degree and semester yet. Add a custom subject below.</string>
+    <string name="subject_catalogue">Curriculum catalogue</string>
+    <string name="subject_custom">Custom subject</string>
+    <string name="btn_add_custom_subject">Add custom subject</string>
+    <string name="btn_remove_subject">Remove</string>
+    <string name="btn_save_academic_profile">Save academic profile</string>
+    <string name="dialog_add_custom_subject">Add custom subject</string>
+    <string name="dialog_add_custom_subject_msg">This subject will be added to your Semester %1$d list.</string>
+    <string name="hint_custom_subject_name">Subject name</string>
+    <string name="hint_custom_subject_code">Course code (optional)</string>
+    <string name="btn_add_subject">Add subject</string>
+    <string name="dialog_remove_subject_title">Remove custom subject?</string>
+    <string name="dialog_remove_subject_msg">Remove \"%1$s\" from your subjects? Catalogue subjects can simply be unticked.</string>
+    <string name="msg_custom_subject_added">Added %1$s — tick it and save your profile.</string>
+    <string name="msg_custom_subject_removed">Removed %1$s.</string>
+    <string name="msg_academic_profile_saved">Academic profile saved: %1$s, Semester %2$d.</string>
+    <string name="academic_setup_title">Set up your academic profile</string>
+    <string name="academic_setup_desc">Choose CS or BBA, your semester and subjects so StudySprint can organise your learning.</string>
+    <string name="academic_setup_action">Set up now</string>
+    <string name="academic_summary_title">%1$s · Semester %2$d</string>
+    <string name="academic_summary_desc">%1$s — tap to edit degree, semester and subjects.</string>
+    <string name="btn_dismiss">Dismiss</string>
 </resources>

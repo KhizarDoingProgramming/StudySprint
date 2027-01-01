@@ -4,6 +4,50 @@
 
 ---
 
+## StudySprint 4.0 - Academic Platform for CS & BBA (Phase 1 + 2)
+
+StudySprint is being upgraded from the v3.0 assignment build into an academic
+learning platform for **Computer Science** and **BBA** students, in phases
+(see `docs/ROADMAP_4.0.md`). App version is now **4.0** (`versionCode 4`).
+All Assignment 2-4 screens remain fully functional and existing data is
+preserved.
+
+### Phase 1 - Audit
+`docs/AUDIT_v3.md` documents the v3.0 architecture, data model, navigation,
+strengths, risks/tech debt, and the target layered architecture
+(UI -> repository -> data) that 4.0 features follow.
+
+### Phase 2 - Academic Profile, Degree/Semester/Subject System
+- **Academic profile onboarding** (`AcademicProfileActivity`): choose degree
+  (**Computer Science** or **BBA** only), university (free text with
+  suggestions), current semester (1-8), academic year and study goals.
+- **Subject selection**: tick your subjects from a built-in curriculum
+  catalogue covering **CS semesters 1-8 and BBA semesters 1-8** (standard
+  HEC-style subject names). The catalogue is an editable template: deselect
+  subjects your university does not offer and **add custom subjects** (with
+  optional course codes) where it differs. Duplicate subjects are rejected
+  with a clear message; custom subjects can be removed.
+- **Change anytime**: degree/semester can be changed later from the dashboard
+  card or the navigation drawer; selections for other semesters are kept.
+- **Non-blocking for existing users**: a dismissible dashboard card prompts
+  setup; all v3.0 features keep working without a profile.
+- **Database**: SQLite schema bumped to **version 2** with an additive
+  migration (`academic_profiles`, `subjects`, `profile_subjects` tables,
+  indexes, foreign keys). Existing tasks, notes and accounts are untouched.
+- **Architecture**: new code follows UI -> `AcademicRepository` -> SQLite,
+  with background execution and main-thread callbacks (same pattern as
+  `ApiClient`). Models and validation are pure Java and unit-tested
+  (`CurriculumCatalogueTest`, `AcademicValidatorTest`).
+
+### How to use
+1. Log in and tap **Set up your academic profile** on the dashboard
+   (or **Academic Profile** in the navigation drawer).
+2. Pick CS or BBA, enter your university, semester and academic year.
+3. Tick this semester's subjects, add any custom subjects, and save.
+4. The dashboard card then shows your degree/semester; tap it to edit.
+
+---
+
 ## Assignment 4 - Web Services, Cloud Sync and WebView
 
 This release adds public REST API integration, cloud synchronisation with offline last-sync persistence, and a WebView mini browser that embeds the bundled StudySprint website. App version is bumped to **3.0** (`versionCode 3`). All Assignment 3 screens remain fully functional.

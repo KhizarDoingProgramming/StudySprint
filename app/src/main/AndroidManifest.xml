@@ -76,6 +76,12 @@
             android:name=".AnalyticsActivity"
             android:exported="false" />
 
+        <!-- StudySprint 4.0 Phase 2: academic profile onboarding -->
+        <activity
+            android:name=".AcademicProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Assignment 4: cloud sync (web services) + WebView browser -->
         <activity
             android:name=".CloudSyncActivity"

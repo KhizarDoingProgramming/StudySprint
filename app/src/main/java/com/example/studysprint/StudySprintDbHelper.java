@@ -6,20 +6,35 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.example.studysprint.data.CurriculumCatalogue;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Internal data source (SQLite) for StudySprint.
- * Stores study tasks and revision notes and seeds sample data on first run.
+ *
+ * <p>v1 (Assignments 3-4): study tasks and revision notes, seeded on first run.
+ * <p>v2 (StudySprint 4.0 Phase 2): academic profiles, the CS/BBA subject
+ * catalogue (including per-user custom subjects) and profile subject
+ * selections. The v1 -&gt; v2 migration is additive only: existing tasks,
+ * notes and user data are preserved.
+ *
+ * <p>New 4.0 features should go through a repository (see
+ * {@code data.repository}) rather than calling this helper from Activities.
  */
 public class StudySprintDbHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "studysprint.db";
-    public static final int DB_VERSION = 1;
+    public static final int DB_VERSION = 2;
 
     public static final String TABLE_TASKS = "tasks";
     public static final String TABLE_NOTES = "notes";
+
+    // StudySprint 4.0 Phase 2 tables.
+    public static final String TABLE_ACADEMIC_PROFILES = "academic_profiles";
+    public static final String TABLE_SUBJECTS = "subjects";
+    public static final String TABLE_PROFILE_SUBJECTS = "profile_subjects";
 
     public static final String COL_ID = "_id";
     public static final String COL_TITLE = "title";
@@ -39,7 +54,7 @@ public class StudySprintDbHelper extends SQLiteOpenHelper {
 
     private static StudySprintDbHelper instance;
 
-    public static StudySprintDbHelper getInstance(Context context) {
+    public static synchronized StudySprintDbHelper getInstance(Context context) {
         if (instance == null) {
             instance = new StudySprintDbHelper(context.getApplicationContext());
         }
@@ -48,6 +63,12 @@ public class StudySprintDbHelper extends SQLiteOpenHelper {
 
     private StudySprintDbHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override
@@ -68,13 +89,76 @@ public class StudySprintDbHelper extends SQLiteOpenHelper {
 
         seedTasks(db);
         seedNotes(db);
+        createAcademicTables(db);
+        seedSubjectCatalogue(db);
+    }
+
+    /**
+     * Creates the 4.0 academic tables if they do not exist yet.
+     * Safe to call from both onCreate (fresh install) and onUpgrade
+     * (existing v3.0 install); never touches tasks/notes.
+     */
+    static void createAcademicTables(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_ACADEMIC_PROFILES + " ("
+                + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "user_email TEXT NOT NULL UNIQUE, "
+                + "degree TEXT NOT NULL CHECK (degree IN ('CS','BBA')), "
+                + "university TEXT NOT NULL, "
+                + "current_semester INTEGER NOT NULL CHECK (current_semester BETWEEN 1 AND 8), "
+                + "academic_year TEXT NOT NULL, "
+                + "study_goals TEXT NOT NULL DEFAULT '', "
+                + "created_at INTEGER NOT NULL, "
+                + "updated_at INTEGER NOT NULL)");
+
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_SUBJECTS + " ("
+                + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "degree TEXT NOT NULL CHECK (degree IN ('CS','BBA')), "
+                + "semester INTEGER NOT NULL CHECK (semester BETWEEN 1 AND 8), "
+                + "code TEXT NOT NULL DEFAULT '', "
+                + "name TEXT NOT NULL, "
+                + "is_custom INTEGER NOT NULL DEFAULT 0, "
+                + "owner_email TEXT)");
+
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_PROFILE_SUBJECTS + " ("
+                + "profile_id INTEGER NOT NULL REFERENCES " + TABLE_ACADEMIC_PROFILES + "(_id) ON DELETE CASCADE, "
+                + "subject_id INTEGER NOT NULL REFERENCES " + TABLE_SUBJECTS + "(_id) ON DELETE CASCADE, "
+                + "selected_at INTEGER NOT NULL, "
+                + "PRIMARY KEY (profile_id, subject_id))");
+
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_subjects_degree_semester ON "
+                + TABLE_SUBJECTS + " (degree, semester)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_profile_subjects_subject ON "
+                + TABLE_PROFILE_SUBJECTS + " (subject_id)");
+        // Catalogue subjects are unique per degree+semester+name (case-insensitive);
+        // custom subjects are unique per owner+degree+semester+name.
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_subjects_catalogue_unique ON "
+                + TABLE_SUBJECTS + " (degree, semester, lower(name)) WHERE is_custom = 0");
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_subjects_custom_unique ON "
+                + TABLE_SUBJECTS + " (owner_email, degree, semester, lower(name)) WHERE is_custom = 1");
+    }
+
+    /** Inserts the built-in CS/BBA catalogue; idempotent via the unique index. */
+    static void seedSubjectCatalogue(SQLiteDatabase db) {
+        for (CurriculumCatalogue.Entry entry : CurriculumCatalogue.all()) {
+            ContentValues values = new ContentValues();
+            values.put("degree", entry.degree);
+            values.put("semester", entry.semester);
+            values.put("code", "");
+            values.put("name", entry.name);
+            values.put("is_custom", 0);
+            db.insertWithOnConflict(TABLE_SUBJECTS, null, values,
+                    SQLiteDatabase.CONFLICT_IGNORE);
+        }
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TASKS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NOTES);
-        onCreate(db);
+        // Additive migrations only. Existing user data (tasks, notes) is
+        // never dropped; each step creates what the new version needs.
+        if (oldVersion < 2) {
+            createAcademicTables(db);
+            seedSubjectCatalogue(db);
+        }
     }
 
     private void seedTasks(SQLiteDatabase db) {

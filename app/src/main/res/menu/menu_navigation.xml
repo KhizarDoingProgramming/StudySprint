@@ -6,6 +6,10 @@
             android:icon="@drawable/ic_home"
             android:title="@string/nav_dashboard" />
         <item
+            android:id="@+id/nav_academic"
+            android:icon="@drawable/ic_library"
+            android:title="@string/nav_academic" />
+        <item
             android:id="@+id/nav_tasks"
             android:icon="@drawable/ic_tasks"
             android:title="@string/nav_tasks" />
