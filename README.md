@@ -1,4 +1,9 @@
-# StudySprint - Student Productivity App
+<p align="center">
+  <img src="docs/assets/studysprint-logo.svg" alt="StudySprint logo — a cute rocket launching from an open book" width="180" />
+</p>
+
+<h1 align="center">StudySprint</h1>
+<p align="center"><strong>Your CS + BBA learning universe ✨</strong></p>
 
 **StudySprint** is a modern Android application designed to help students organize their academic life, track study sessions, manage tasks, and optimize learning productivity.
 

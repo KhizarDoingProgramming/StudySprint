@@ -118,9 +118,24 @@ body {
 }
 
 .splash-logo {
-  width: 104px;
-  height: 104px;
+  width: 168px;
+  height: 168px;
+  animation: logo-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+
+@keyframes logo-pop {
+  from { opacity: 0; transform: scale(0.6) translateY(24px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.dash-logo {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 6px 14px rgba(59, 46, 90, 0.35));
+}
+
+.dash-header-text { flex: 1 1 auto; min-width: 0; }
 
 .splash-title {
   margin-top: 22px;
@@ -172,8 +187,8 @@ body {
 }
 
 .auth-logo {
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   margin-bottom: 14px;
 }
 
