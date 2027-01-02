@@ -417,5 +417,6 @@
     <string name="module_exam_desc">Quizzes &amp; mock exams</string>
     <string name="module_career_title">Career</string>
     <string name="module_career_desc">Roadmaps &amp; trackers</string>
+    <string name="dashboard_search_hint">Search subjects, teachers, videos, quizzes…</string>
     <string name="streak_label">🔥 %1$d-day streak</string>
 </resources>

@@ -349,6 +349,31 @@ public class MainActivity extends AppCompatActivity
         findViewById(R.id.cardToolkit).setOnClickListener(v -> openActivity(ToolkitActivity.class));
         findViewById(R.id.cardExamPrep).setOnClickListener(v -> openActivity(ExamPreparationActivity.class));
         findViewById(R.id.cardCareer).setOnClickListener(v -> openActivity(CareerActivity.class));
+
+        // Web-parity modules on the dashboard
+        findViewById(R.id.cardDashboardSearch).setOnClickListener(v -> openActivity(GlobalSearchActivity.class));
+        findViewById(R.id.cardAcademicLibrary).setOnClickListener(v -> openActivity(AcademicLibraryActivity.class));
+        findViewById(R.id.cardTeachers).setOnClickListener(v -> openActivity(TeacherDirectoryActivity.class));
+        findViewById(R.id.cardFlashcards).setOnClickListener(v -> openActivity(FlashcardsActivity.class));
+        findViewById(R.id.cardGateSmashers).setOnClickListener(v ->
+                startActivity(resourceIntent(getString(R.string.title_gate_smashers), "CS", null, null, "Gate Smashers", "normal")));
+        findViewById(R.id.cardVideos).setOnClickListener(v ->
+                startActivity(resourceIntent(getString(R.string.title_videos), null, null, "Video", null, "normal")));
+        findViewById(R.id.cardCourses).setOnClickListener(v ->
+                startActivity(resourceIntent(getString(R.string.title_courses), null, null, "Course", null, "courses")));
+        findViewById(R.id.cardBookmarks).setOnClickListener(v ->
+                startActivity(resourceIntent(getString(R.string.title_bookmarks), null, null, null, null, "bookmarks")));
+    }
+
+    private Intent resourceIntent(String title, String degree, String subject, String type, String provider, String mode) {
+        Intent i = new Intent(this, ResourceListActivity.class);
+        i.putExtra("title", title);
+        i.putExtra("degree", degree);
+        i.putExtra("subject", subject);
+        i.putExtra("type", type);
+        i.putExtra("provider", provider);
+        i.putExtra("mode", mode);
+        return i;
     }
 
     private void setupHeader() {
